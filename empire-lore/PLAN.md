@@ -14,7 +14,8 @@ Neue Themen unten anhängen. Reihenfolge darf der Nutzer jederzeit ändern.
 - [x] 4 Napoleon Part 2: What the soldiers did at Laffrey (1815), the Hundred Days, Waterloo, exile to St Helena. Löst den Cliffhanger aus Folge 3 auf. – 2026-11-24
 - [x] 5 WW1: How a wrong turn started World War 1 (Sarajevo 1914, the driver's wrong turn, the sandwich myth debunked) – 2026-11-30
 - [x] 6 WW1: The Christmas Truce of 1914 – 2026-11-30
-- [ ] 7 The Mongol Empire: the largest connected land empire ever, and how it fell apart
+- [x] 7 The Mongol Empire: the largest connected land empire ever, and how it fell apart – 2026-12-01
+- [ ] 7b Mongols Part 2: Kublai Khan takes all of China (Yuan dynasty) – löst den Cliffhanger aus Folge 7 auf
 - [ ] 8 Rome's craziest emperors (Caligula, Nero, Commodus) – nur belegte Fakten, Legenden klar als Legende kennzeichnen
 - [ ] 9 The Ottoman Empire: from tiny tribe to 600-year empire
 - [ ] 10 WW2: Operation Mincemeat – the dead man who fooled Hitler (1943)
