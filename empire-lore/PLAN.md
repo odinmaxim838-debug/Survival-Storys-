@@ -15,7 +15,7 @@ Neue Themen unten anhängen. Reihenfolge darf der Nutzer jederzeit ändern.
 - [x] 5 WW1: How a wrong turn started World War 1 (Sarajevo 1914, the driver's wrong turn, the sandwich myth debunked) – 2026-11-30
 - [x] 6 WW1: The Christmas Truce of 1914 – 2026-11-30
 - [x] 7 The Mongol Empire: the largest connected land empire ever, and how it fell apart – 2026-12-01
-- [ ] 7b Mongols Part 2: Kublai Khan takes all of China (Yuan dynasty) – löst den Cliffhanger aus Folge 7 auf
+- [ ] 7b Eigenständige Folge (kein Part 2): How Kublai Khan conquered China – Hook-Frage und Auflösung in derselben Folge
 - [ ] 8 Rome's craziest emperors (Caligula, Nero, Commodus) – nur belegte Fakten, Legenden klar als Legende kennzeichnen
 - [ ] 9 The Ottoman Empire: from tiny tribe to 600-year empire
 - [ ] 10 WW2: Operation Mincemeat – the dead man who fooled Hitler (1943)
@@ -32,7 +32,8 @@ Neue Themen unten anhängen. Reihenfolge darf der Nutzer jederzeit ändern.
 - **Hook = offene Frage (Pflicht, Wunsch des Nutzers vom 02.12.2026):** Der erste Satz stellt eine Frage, die sich der Zuschauer selbst stellt, z. B. "How did a few nomads conquer almost a fifth of all land on Earth?" (Zahl vorher belegen!). Nie mit Jahreszahl oder Ort beginnen. Die Frage steht ab Sekunde 0 groß als Bildschirmtext, erstes Bild ist schon Action, Soundeffekt auf dem ersten Frame.
 - **Spannungsbogen:** Die Antwort auf die Hook-Frage wird bis zum Ende zurückgehalten; unterwegs 1–2 Zwischenhinweise ("but that's not the real reason…"), damit man dranbleibt. Die Auflösung kommt im vorletzten Satz und muss die Hook-Frage klar beantworten.
 - **Grund zum Folgen:** Letzter Satz gibt einen konkreten Grund zu folgen, nicht nur "follow": z. B. ein Teaser auf die nächste Folge mit eigener neuer Frage ("Next: the one place the Mongols could never conquer. Follow so you don't miss it."). Bildschirmtext dazu auf der Endkarte.
-- **Cliffhanger** am Ende erst NACH der Auflösung der Hook-Frage (bei Mehrteilern "PART 2"). Keine A/B-Frage in der Mitte.
+- **Keine Mehrteiler:** Jede Folge ist in sich abgeschlossen (Wunsch des Nutzers vom 02.12.2026). Kein "Part 2", kein offener Cliffhanger auf eine Fortsetzung. Die Hook-Frage wird in derselben Folge beantwortet; der Teaser am Ende verweist höchstens auf ein neues, eigenständiges Thema.
+- **Cliffhanger** am Ende erst NACH der Auflösung der Hook-Frage (als Teaser auf ein neues Thema, nicht als "PART 2"). Keine A/B-Frage in der Mitte.
 - **Schockfaktor:** ein wenig erlaubt, nie blutig oder brutal. Keine extremistischen Symbole.
 - **Faktencheck:** JEDE Zahl, jedes Datum und jeden Namen vorher per Websuche belegen (Britannica, World History Encyclopedia, HISTORY.com o. Ä.). Unsichere Aussagen weglassen oder umformulieren.
 - **Vor dem Posten prüfen:** Stills ansehen (Text lesbar, nichts verdeckt), Ton messen (-14 LUFS, Spitzenpegel der fertigen MP4 unter -1 dB), Stimme gut hörbar über den Effekten.
