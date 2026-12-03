@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:LG;src:url(node_modules/@fontsource/luckiest-guy/files/luckiest-guy-latin-400-normal.woff2)}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:LG;background:#000}
+canvas{position:absolute;left:0;top:0;filter:saturate(1.12) contrast(1.05)}
+div{box-sizing:border-box}
+.a{position:absolute;text-align:center;white-space:nowrap}
+#cap{left:0;width:1080px;top:1340px;font-size:124px;-webkit-text-stroke:22px #111;paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+#hud{left:230px;width:620px;top:260px;height:170px;background:rgba(18,16,40,.9);border-radius:34px;color:#fff;padding:26px 34px;text-align:left}
+#hl{position:absolute;left:34px;top:30px;font-size:44px}#hv{position:absolute;right:34px;top:30px;font-size:44px}
+#bar{position:absolute;left:34px;right:34px;top:94px;height:46px;border-radius:23px;background:#35305c;overflow:hidden}#fill{height:46px;border-radius:23px}
+#bub{padding:22px 48px 14px;background:#fff7b0;color:#111;border:9px solid #111;border-radius:70px;font-size:90px}
+#flash{left:0;top:0;width:1080px;height:1920px}
+#lines{left:0;top:0}
+#end{left:140px;width:800px;top:1620px;background:#ff1430;border:8px solid #111;border-radius:34px;color:#fff;font-size:66px;padding:26px 0 12px}
+#hook{left:0;width:1080px;top:1560px;color:#fff;font-size:104px;line-height:1.05;-webkit-text-stroke:20px #111;paint-order:stroke fill}
+</style>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<canvas id="lines" class="a" width="1080" height="1920"></canvas>
+<div id="flash" class="a"></div>
+<div id="hud" class="a"><span id="hl"></span><span id="hv"></span><div id="bar"><div id="fill"></div></div></div>
+<div id="bub" class="a"></div>
+<div id="cap" class="a"></div>
+<div id="hook" class="a">MAYORS CAN'T<br><span style="color:#ff2a3c">SNEEZE!</span></div>
+<div id="end" class="a">PART 5 TOMORROW</div>
+<script src="timing.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="film.js"></script>
