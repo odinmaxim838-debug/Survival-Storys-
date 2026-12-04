@@ -17,7 +17,7 @@ Neue Themen unten anhängen. Reihenfolge darf der Nutzer jederzeit ändern.
 - [x] 7 The Mongol Empire: the largest connected land empire ever, and how it fell apart – 2026-12-01
 - [x] 7b Eigenständige Folge (kein Part 2): How Kublai Khan conquered China – Hook-Frage und Auflösung in derselben Folge – 2026-12-02
 - [x] 8 Rome's craziest emperors (Caligula, Nero, Commodus) – nur belegte Fakten, Legenden klar als Legende kennzeichnen – 2026-12-03
-- [ ] 9 The Ottoman Empire: from tiny tribe to 600-year empire
+- [x] 9 The Ottoman Empire: from tiny tribe to 600-year empire – 2026-12-05
 - [ ] 10 WW2: Operation Mincemeat – the dead man who fooled Hitler (1943)
 - [ ] 11 The Aztec Empire: a city on a lake bigger than any in Spain
 - [ ] 12 Alexander the Great: an empire in 10 years, gone after his death
