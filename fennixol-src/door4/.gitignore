@@ -6,3 +6,5 @@ node_modules/
 part*.mp4
 st*.jpg
 sheet.jpg
+out.mp4
+node_modules
