@@ -1,0 +1,12 @@
+Hook-Varianten (Bewertung 1-10):
+1 "2 doors kill Damir. 1 gives him $3,000,000." 9
+2 "Pick wrong and Damir dies. Pick right: $3,000,000." 8
+3 "Damir has 3 doors. Only 1 is safe." 6
+4 "Would you open door 1, 2 or 3? Millions at stake." 5
+5 "$3,000,000 or death. Damir has 10 seconds." 8
+6 "Two deadly doors. One $3M door. Choose fast." 7
+7 "Can you save Damir from 2 killer doors?" 7
+8 "Damir can't see behind the doors. You can pick." 6
+9 "Only 1 of 3 doors is worth $3,000,000." 6
+10 "Be honest: which door would you open?" 5
+Gewählt: Nr. 1 (>=8)
