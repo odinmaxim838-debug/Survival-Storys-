@@ -1,0 +1,15 @@
+node_modules/
+sfx/
+__pycache__/
+*.onnx
+*.bin
+*.wav
+*.mp3
+*.log
+part*.mp4
+p1.mp4
+p2.mp4
+l.txt
+st*.jpg
+sheet.jpg
+out.mp4

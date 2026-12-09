@@ -1,0 +1,14 @@
+fennixol 012 "In this town" (Dig a Museum) - 10 Hooks, Bewertung 1-10 (nur >= 8 nehmen)
+
+ 1. In this town, everybody digs for relics... and they drop MONEY.     9  <- GEWAEHLT (Welt + Geld in 4 s, MONEY in Gold)
+ 2. My teacher digs up 600 coins an hour. I dug up a shoe.              8  (Zahl + Gegenspieler, aber die Welt fehlt)
+ 3. In this town, relics pay you every hour. Mine pays 1 coin.          8
+ 4. Everybody in my town got rich digging. I found Grandpa's shoe.      7
+ 5. 1 in 100,000,000. That's the relic under my garden.                 7  (verraet die Pointe)
+ 6. This old shoe made me the richest kid in town.                      7  (Pointe weg)
+ 7. They laughed at my shoe. Then my detector screamed.                 7
+ 8. In this town, the ground is full of money.                          6  (kein Gegenspieler)
+ 9. Would you dig 30 days for one coin an hour?                         6
+10. Dig a Museum releases in 2 days. Here is the story.                 3  (Werbung, kein Hook)
+
+Gewaehlt: 1. Lehrer (+600) und Freund (+120) folgen sofort als Gegenspieler, die erste Zahl kommt in Sekunde 6.
