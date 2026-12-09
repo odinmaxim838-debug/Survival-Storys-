@@ -1,0 +1,12 @@
+Hook-Varianten (Bewertung 1-10), Folge 012:
+1 "8 doors kill you. 1 gives you $5,000,000." 9
+2 "Only 1 of 10 doors won't kill you. Pick." 7
+3 "$5,000,000 is behind 1 door. 8 doors kill you." 8
+4 "Can you find the $5,000,000 door? 8 kill you." 8
+5 "10 doors. 8 deadly traps. 1 wins $5M." 7
+6 "Pick wrong and you're gone. Pick right: $5M." 7
+7 "Would you risk 8 deadly doors for $5,000,000?" 7
+8 "Only 1 door pays $5,000,000. Which one?" 6
+9 "You have 10 seconds. 8 doors kill you." 7
+10 "Which door? Not the traps. Not the $1." 5
+Gewaehlt: Nr. 1 (>=8)
