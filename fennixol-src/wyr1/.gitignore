@@ -1,0 +1,9 @@
+node_modules/
+*.onnx
+*.bin
+*.wav
+p1.mp4
+p2.mp4
+v.mp4
+out.mp4
+st*.jpg
