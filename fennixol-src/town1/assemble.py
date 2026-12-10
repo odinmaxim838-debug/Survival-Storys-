@@ -8,8 +8,8 @@ W,H,FPS=1080,1920,30
 T=json.load(open('timing.json'));N=int(round(T['total']*FPS))
 CAPY=int(H*0.665)
 EXTRA=[(caps.T['S'][10]+.25,caps.T['S'][11],int(H*0.60),caps.render([('COMMENT',caps.WHITE),('YES',caps.GRN),('/',caps.WHITE),('NO',caps.RED)],7)),
-       (T['total']-2.0,T['total'],int(H*0.36),caps.render([('@FENNIXOL',caps.WHITE)],10)),
-       (T['total']-1.8,T['total'],int(H*0.36)+110,caps.render([('FOLLOW',caps.WHITE),('FOR',caps.WHITE),('PART',caps.YEL),('2',caps.YEL)],6))]
+       (T['total']-2.0,T['total'],int(H*0.56),caps.render([('@FENNIXOL',caps.WHITE)],10)),
+       (T['total']-1.8,T['total'],int(H*0.56)+110,caps.render([('FOLLOW',caps.WHITE),('FOR',caps.WHITE),('PART',caps.YEL),('2',caps.YEL)],6))]
 def blend(frame,strip,y):
     h=strip.shape[0];a=strip[...,3:4].astype(np.float32)/255;reg=frame[y:y+h].astype(np.float32)
     frame[y:y+h]=(reg*(1-a)+strip[...,:3].astype(np.float32)*a).astype(np.uint8)
@@ -45,7 +45,7 @@ def film_frames(seg):
 def main():
     segs=json.load(open(sys.argv[1]));out=sys.argv[2];stills=len(sys.argv)>3
     enc=subprocess.Popen([FF,'-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','mix.wav',
-        '-c:v','h264_nvenc','-preset','p6','-rc','vbr','-cq','19','-b:v','0','-maxrate','9M','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest',out],stdin=subprocess.PIPE)
+        '-c:v','h264_nvenc','-preset','p6','-rc','vbr','-b:v','5500k','-maxrate','7500k','-bufsize','11M','-movflags','+faststart','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest',out],stdin=subprocess.PIPE)
     n=0;last=np.zeros((H,W,3),np.uint8);report=[]
     for seg in segs:
         n1=min(N,int(round(seg['b']*FPS)));got=0;cur=None;gen=film_frames(seg);nxt=next(gen,None);uniq=0
