@@ -13,3 +13,9 @@ l.txt
 st*.jpg
 sheet.jpg
 out.mp4
+ref/
+
+*.rbxl
+*.rbxl.lock
+shots/
+segs*.json
