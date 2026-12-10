@@ -80,6 +80,7 @@ k=int(.05*SR);e=np.convolve(np.abs(vo),np.ones(k)/k,'same');e=np.convolve(e,np.o
 duck=1-.55*np.clip(e/(.05*vn),0,1)
 t=np.arange(N)/SR;gate=np.minimum(1,t/.4)*np.clip((T['total']-t)/1.2,0,1)*(1-np.clip(1-np.abs(t-FL)/.9,0,1)*.85)
 mix=vo/vn*.9+fx*(1-.45*np.clip(e/(.05*vn),0,1))*.5+mu*duck*gate*.85
-sf.write('mix_raw.wav',np.tanh(mix*1.05),SR)
-subprocess.run([FF,'-loglevel','error','-y','-i','mix_raw.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84:level=disabled','-ar','48000','-ac','2','mix.wav'],check=True)
+mix=mix/np.abs(mix).max()*.7                                   # headroom instead of soft clipping (tanh made the voice crackle)
+sf.write('mix_raw.wav',mix.astype(np.float32),SR,subtype='FLOAT')
+subprocess.run([FF,'-loglevel','error','-y','-i','mix_raw.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:attack=5:release=60:level=disabled','-ar','48000','-ac','2','mix.wav'],check=True)
 print('mix ok',T['total'])
