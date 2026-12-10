@@ -64,6 +64,22 @@ local function place(m, cf, scale)
 	m.scale = scale
 end
 
+local props = RepS:WaitForChild("FilmProps", 20)
+local function buildModel(name, tmpl, base)
+	local folder = props:FindFirstChild(tmpl):Clone(); folder.Name = name
+	local pivot = folder:GetBoundingBox()
+	local m = { name = name, parts = {}, scale = 1, model = folder }
+	for _, d in folder:GetDescendants() do
+		if d:IsA("BasePart") then
+			local off = pivot:ToObjectSpace(d.CFrame)
+			d.Anchored = true; d.CanCollide = false; d.CanQuery = false; d.CanTouch = false
+			d.Size = d.Size * base; d.CFrame = FAR
+			table.insert(m.parts, { p = d, off = CF(off.Position * base) * off.Rotation, size = d.Size })
+		end
+	end
+	folder.Parent = set
+	return m
+end
 local METAL = Enum.Material.Metal
 local NEON = Enum.Material.Neon
 local function crownPieces()
@@ -148,58 +164,39 @@ local function detectorPieces(golden)
 end
 
 local ANIM = { idle = 507766388, walk = 507777826, dig = 522635514, cheer = 507770677, wave = 507770239, point = 507770453, laugh = 507770818, dance = 507771019 }
-local rigTemplate = RepS:WaitForChild("FilmRig", 20)
-local SKIN = { rgb(245, 205, 160), rgb(225, 175, 130), rgb(160, 110, 75), rgb(250, 220, 185), rgb(120, 80, 55) }
+local cast = RepS:WaitForChild("FilmCast", 20)
 local function makeActor(name, look)
-	local model = rigTemplate:Clone(); model.Name = name
+	local model = cast:FindFirstChild(name):Clone()
 	local hum = model:FindFirstChildOfClass("Humanoid")
 	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	local root = model:FindFirstChild("HumanoidRootPart")
 	for _, d in model:GetDescendants() do
-		if d:IsA("BasePart") then
-			d.CanCollide = false; d.CanQuery = false; d.CanTouch = false
-			local n = d.Name
-			if n == "Head" or n:find("Hand") then d.Color = look.skin
-			elseif n == "UpperTorso" or n:find("Arm") then d.Color = look.shirt
-			elseif n:find("Foot") then d.Color = rgb(40, 40, 45)
-			elseif n ~= "HumanoidRootPart" then d.Color = look.pants end
-		elseif d:IsA("Script") or d:IsA("LocalScript") or d:IsA("BodyColors") then d:Destroy() end
+		if d:IsA("BasePart") then d.CanCollide = false; d.CanQuery = false; d.CanTouch = false
+		elseif d:IsA("Script") or d:IsA("LocalScript") then d:Destroy() end
 	end
 	root.Anchored = true
 	model.Parent = set
 	local animator = hum:FindFirstChildOfClass("Animator") or Instance.new("Animator", hum)
 	local head = model:FindFirstChild("Head")
-	local function wear(size, color, c0, mat)
-		local p = Instance.new("Part"); p.Size = size; p.Color = color; p.Material = mat or Enum.Material.SmoothPlastic
-		p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.Massless = true; p.CFrame = head.CFrame * c0
-		local w = Instance.new("Weld"); w.Part0 = head; w.Part1 = p; w.C0 = c0; w.Parent = p
-		p.Parent = model
+	if look and look.glasses then
+		local function wear(size, color, c0, mat)
+			local p = Instance.new("Part"); p.Size = size; p.Color = color; p.Material = mat or Enum.Material.SmoothPlastic
+			p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.Massless = true; p.CFrame = head.CFrame * c0
+			local w = Instance.new("Weld"); w.Part0 = head; w.Part1 = p; w.C0 = c0; w.Parent = p
+			p.Parent = model
+		end
+		local z = -head.Size.Z / 2 + 0.02
+		wear(V3(0.36, 0.26, 0.06), rgb(25, 25, 30), CF(-0.23, 0.12, z)); wear(V3(0.36, 0.26, 0.06), rgb(25, 25, 30), CF(0.23, 0.12, z))
+		wear(V3(0.26, 0.16, 0.08), rgb(190, 225, 255), CF(-0.23, 0.12, z), Enum.Material.Glass); wear(V3(0.26, 0.16, 0.08), rgb(190, 225, 255), CF(0.23, 0.12, z), Enum.Material.Glass)
+		wear(V3(0.14, 0.05, 0.06), rgb(25, 25, 30), CF(0, 0.15, z))
 	end
-	local hs = head.Size
-	do
-		local z = -hs.Z / 2 - 0.01
-		wear(V3(0.15, 0.24, 0.05), rgb(25, 25, 30), CF(-0.24, 0.1, z)); wear(V3(0.15, 0.24, 0.05), rgb(25, 25, 30), CF(0.24, 0.1, z))
-		wear(V3(0.42, 0.08, 0.05), rgb(25, 25, 30), CF(0, -0.26, z))
-		if look.flat then elseif look.sad then wear(V3(0.1, 0.1, 0.05), rgb(25, 25, 30), CF(-0.25, -0.33, z)); wear(V3(0.1, 0.1, 0.05), rgb(25, 25, 30), CF(0.25, -0.33, z))
-		else wear(V3(0.1, 0.1, 0.05), rgb(25, 25, 30), CF(-0.25, -0.19, z)); wear(V3(0.1, 0.1, 0.05), rgb(25, 25, 30), CF(0.25, -0.19, z)) end
+	if look and look.cap then
+		for _, acc in model:GetChildren() do
+			if acc:IsA("Accessory") and acc.AccessoryType == Enum.AccessoryType.Hair and look.noHair then acc:Destroy()
+			elseif acc:IsA("Accessory") and acc.AccessoryType == Enum.AccessoryType.Hat then local h = acc:FindFirstChild("Handle"); if h then pcall(function() h.TextureID = "" end); h.Color = look.cap end end
+		end
 	end
-	if look.cap then
-		wear(V3(hs.X + 0.12, 0.42, hs.Z + 0.12), look.cap, CF(0, hs.Y / 2 + 0.12, 0))
-		wear(V3(hs.X + 0.12, 0.12, 0.7), look.cap, CF(0, hs.Y / 2 - 0.03, -hs.Z / 2 - 0.36))
-	elseif look.hair then
-		wear(V3(hs.X + 0.14, 0.4, hs.Z + 0.14), look.hair, CF(0, hs.Y / 2 + 0.08, 0))
-		wear(V3(hs.X + 0.14, 0.75, 0.3), look.hair, CF(0, hs.Y / 2 - 0.25, hs.Z / 2 + 0.03))
-	end
-	if look.glasses then
-		local z = -hs.Z / 2 - 0.05
-		wear(V3(0.42, 0.34, 0.08), rgb(25, 25, 30), CF(-0.27, 0.1, z))
-		wear(V3(0.42, 0.34, 0.08), rgb(25, 25, 30), CF(0.27, 0.1, z))
-		wear(V3(0.3, 0.22, 0.1), rgb(170, 215, 255), CF(-0.27, 0.1, z), Enum.Material.Glass)
-		wear(V3(0.3, 0.22, 0.1), rgb(170, 215, 255), CF(0.27, 0.1, z), Enum.Material.Glass)
-		wear(V3(0.2, 0.07, 0.08), rgb(25, 25, 30), CF(0, 0.14, z))
-	end
-	local a = { model = model, hum = hum, root = root, animator = animator, tracks = {}, held = {}, rootH = hum.HipHeight + root.Size.Y / 2 }
-	return a
+	return { model = model, hum = hum, root = root, animator = animator, tracks = {}, held = {}, rootH = hum.HipHeight + root.Size.Y / 2 }
 end
 local function hold(actor, key, pieces, handName, c0)
 	local hand = actor.model:FindFirstChild(handName)
@@ -211,6 +208,25 @@ local function hold(actor, key, pieces, handName, c0)
 		p.Parent = actor.model
 		table.insert(items, p)
 	end
+	actor.held[key] = { items = items, on = true }
+end
+local function holdModel(actor, key, tmpl, handName, c0, tint)
+	local hand = actor.model:FindFirstChild(handName)
+	local src = props:FindFirstChild(tmpl):Clone()
+	local items, low = {}, nil
+	for _, d in src:GetDescendants() do
+		if d:IsA("BasePart") then
+			local rel = d.CFrame
+			d.Anchored = false; d.CanCollide = false; d.CanQuery = false; d.CanTouch = false; d.Massless = true
+			if tint then d.Color = tint; d.Material = Enum.Material.SmoothPlastic end
+			local w = Instance.new("Weld"); w.Part0 = hand; w.Part1 = d; w.C0 = c0 * rel; w.Parent = d
+			if not low or rel.Position.Y < low.y then low = { y = rel.Position.Y, p = d } end
+			table.insert(items, d)
+		end
+	end
+	for _, d in items do d.Parent = actor.model end
+	src:Destroy()
+	table.insert(items, 2, low.p)
 	actor.held[key] = { items = items, on = true }
 end
 local function showHeld(actor, key, on)
@@ -239,28 +255,27 @@ local function pose(actor, x, z, yaw, anim, at, y)
 end
 local function yawTo(x, z, tx, tz) return math.deg(math.atan2(-(tx - x), -(tz - z))) end
 
-local me = makeActor("Me", { skin = SKIN[1], shirt = rgb(150, 152, 160), pants = rgb(50, 80, 150), cap = rgb(40, 110, 235), flat = true })
-local teacher = makeActor("Teacher", { skin = SKIN[2], shirt = rgb(125, 82, 48), pants = rgb(70, 70, 78), hair = rgb(120, 120, 125), glasses = true })
-local friend = makeActor("Friend", { skin = SKIN[3], shirt = rgb(70, 190, 110), pants = rgb(60, 60, 110), cap = rgb(255, 215, 40) })
+local me = makeActor("Me", { cap = rgb(40, 110, 235), noHair = true })
+local teacher = makeActor("Teacher", { glasses = true })
+local friend = makeActor("Friend", { cap = rgb(255, 205, 40) })
 local extras = {}
-do
-	local r = Random.new(7)
-	local shirts = { rgb(230, 90, 90), rgb(90, 160, 235), rgb(240, 150, 60), rgb(160, 110, 220), rgb(60, 200, 190), rgb(235, 110, 180), rgb(120, 200, 90), rgb(240, 235, 235), rgb(60, 60, 70), rgb(200, 170, 60) }
-	local hairs = { rgb(60, 40, 25), rgb(30, 30, 30), rgb(200, 150, 60), rgb(150, 70, 40), rgb(240, 240, 240) }
-	for i = 1, 10 do
-		local e = makeActor("Extra" .. i, { skin = SKIN[r:NextInteger(1, #SKIN)], shirt = shirts[i], pants = rgb(r:NextInteger(40, 90), r:NextInteger(50, 90), r:NextInteger(70, 130)), hair = (i % 3 ~= 0) and hairs[r:NextInteger(1, #hairs)] or nil, cap = (i % 3 == 0) and shirts[(i % #shirts) + 1] or nil })
-		table.insert(extras, e)
-	end
-end
+for i = 1, 10 do table.insert(extras, makeActor("Extra" .. i)) end
 local toolC0 = CF(0, -0.1, -0.1) * CFrame.Angles(math.rad(55), 0, 0)
-for _, a in { me, teacher, friend, table.unpack(extras) } do hold(a, "shovel", shovelPieces(), "RightHand", toolC0) end
-hold(me, "detector", detectorPieces(false), "RightHand", toolC0); hold(me, "gold", detectorPieces(true), "RightHand", toolC0)
+for _, a in { me, teacher, friend, table.unpack(extras) } do holdModel(a, "shovel", "Shovel", "RightHand", toolC0) end
+holdModel(me, "detector", "Detector", "RightHand", toolC0); holdModel(me, "gold", "Detector", "RightHand", toolC0, rgb(240, 180, 40))
 do
 	local pcs = shoePieces(); for _, pc in pcs do pc.size = pc.size * 0.7; local c = pc.cf or CF(); pc.cf = CF(c.Position * 0.7) * c.Rotation end
 	hold(me, "shoe", pcs, "LeftHand", CF(0, -0.45, -0.2) * CFrame.Angles(math.rad(-90), 0, 0))
 end
 
-local crown, roman, shoe, vase, unikat = build("Crown", crownPieces()), build("Roman", coinPieces()), build("Shoe", shoePieces()), build("Vase", vasePieces()), build("Unikat", unikatPieces())
+local crown, roman, shoe, vase, unikat = buildModel("Crown", "Crown", 1.0), buildModel("Roman", "Coin", 1.0), build("Shoe", shoePieces()), buildModel("Vase", "Chest", 1.2), buildModel("Unikat", "Trident", 1.7)
+for _, e in unikat.parts do
+	if e.p.Material ~= Enum.Material.Neon then e.p.Color = rgb(250, 250, 255); e.p.Material = Enum.Material.SmoothPlastic; e.p.Reflectance = 0.25 else e.p.Color = rgb(255, 215, 90) end
+end
+do
+	local hl = Instance.new("Highlight"); hl.FillColor = rgb(255, 255, 255); hl.FillTransparency = 0.75; hl.OutlineColor = rgb(255, 235, 150); hl.OutlineTransparency = 0; hl.Parent = unikat.model
+	local pl = Instance.new("PointLight"); pl.Color = rgb(255, 245, 210); pl.Range = 16; pl.Brightness = 1.2; pl.Parent = unikat.parts[1].p
+end
 local beam = part({ Size = V3(400, 0.9, 0.9), Shape = Enum.PartType.Cylinder, Color = WHITE, Material = NEON, Transparency = 0.7, CFrame = FAR, CastShadow = false })
 local glow = part({ Size = V3(0.1, 4, 4), Shape = Enum.PartType.Cylinder, Color = WHITE, Material = NEON, CFrame = FAR, CastShadow = false })
 local rays = {}
@@ -327,9 +342,13 @@ end
 local museum = build("Museum", museumPieces())
 local tagMuseum = nil
 
+local coinTmpl = props.Coin:FindFirstChildWhichIsA("MeshPart", true)
+for _, d in props.Coin:GetDescendants() do if d:IsA("MeshPart") and d.Name:find("Gold") then coinTmpl = d end end
+local coinSize = coinTmpl.Size * 0.34
 local bursts = {}
 local GRAV = 46
 local function burst(t0, origin, n, speed, spread, kind, life)
+	if kind ~= "dirt" then n = math.max(1, math.ceil(n * 0.55)) end
 	local r = Random.new(#bursts * 31 + 5)
 	local b = { t0 = t0, o = origin, life = life or 1.6, kind = kind or "coin", v = {}, parts = nil }
 	for i = 1, n do
@@ -346,7 +365,7 @@ local function drawBursts(t)
 				b.parts = {}
 				for i = 1, #b.v do
 					if b.kind == "coin" then
-						b.parts[i] = part({ Size = V3(0.16, 0.85, 0.85), Shape = Enum.PartType.Cylinder, Color = rgb(255, 208, 40), Material = METAL, CFrame = FAR, CastShadow = false })
+						local c = coinTmpl:Clone(); c.Size = coinSize; c.Anchored = true; c.CanCollide = false; c.CanQuery = false; c.CanTouch = false; c.CastShadow = false; c.CFrame = FAR; c.Parent = set; b.parts[i] = c
 					else
 						b.parts[i] = part({ Size = V3(0.4, 0.4, 0.4), Color = rgb(196, 160, 100), Material = Enum.Material.Sand, CFrame = FAR, CastShadow = false })
 					end
@@ -387,18 +406,18 @@ local function showTag(tg, pos, k)
 	tg.bb.Enabled = true; tg.holder.CFrame = CF(pos); tg.scale.Scale = k
 end
 local function pop(t, at) return (t < at) and 0 or outBack(prog(t, at, at + 0.22)) end
-local tagCrown = tag({ { text = "LEGENDARY", h = 0.34, color = GOLD }, { text = "+600 / HOUR", h = 0.66, color = GOLD } }, 9, 2.6)
-local tagRoman = tag({ { text = "EPIC", h = 0.34, color = PURPLE }, { text = "+120 / HOUR", h = 0.66, color = PURPLE } }, 9, 2.6)
-local tagShoe = tag({ { text = "COMMON", h = 0.34, color = GREY }, { text = "+1 / HOUR", h = 0.66, color = GREY } }, 7, 2.2)
-local tagDay = tag({ { text = "DAY 1", h = 1, color = RED, stroke = 4, strokeColor = rgb(90, 0, 0) } }, 16, 4.2)
-local tagUni = tag({ { text = "UNIKAT", h = 0.6, color = WHITE, stroke = 4 }, { text = "#1/1", h = 0.4, color = GOLD, stroke = 3 } }, 15, 6)
-local tagOdds = tag({ { text = "1 IN", h = 0.4, color = WHITE }, { text = "100,000,000", h = 0.6, color = RED } }, 15, 4.4)
-local tagMil = tag({ { text = "+1,000,000", h = 0.62, color = GOLD, stroke = 4 }, { text = "/ HOUR", h = 0.38, color = WHITE } }, 17, 5.6)
-local tagRank = tag({ { text = "#1 RICHEST", h = 0.5, color = GOLD }, { text = "fennixol", h = 0.5, color = WHITE } }, 10, 3.4)
-local tagPlaque = tag({ { text = "GRANDPA'S SHOE", h = 0.55, color = WHITE }, { text = "+1 / HOUR", h = 0.45, color = GREY } }, 6.5, 1.7)
-local tagTitle = tag({ { text = "DIG A MUSEUM", h = 0.4, color = GOLD, stroke = 4 }, { text = "RELEASE:", h = 0.22, color = WHITE }, { text = "DECEMBER 11, 2026", h = 0.38, color = RED, stroke = 4, strokeColor = rgb(90, 0, 0) } }, 30, 13)
-tagMuseum = tag({ { text = "MUSEUM", h = 1, color = GOLD, stroke = 3 } }, 8, 1.6)
-local tagShop = tag({ { text = "TOOL SHOP", h = 1, color = WHITE, stroke = 3 } }, 9, 1.6)
+local tagCrown = tag({ { text = "LEGENDARY", h = 0.34, color = GOLD }, { text = "+600 / HOUR", h = 0.66, color = GOLD } }, 6.5, 1.9)
+local tagRoman = tag({ { text = "EPIC", h = 0.34, color = PURPLE }, { text = "+120 / HOUR", h = 0.66, color = PURPLE } }, 6.5, 1.9)
+local tagShoe = tag({ { text = "COMMON", h = 0.34, color = GREY }, { text = "+1 / HOUR", h = 0.66, color = GREY } }, 5.0, 1.6)
+local tagDay = tag({ { text = "DAY 1", h = 1, color = RED, stroke = 4, strokeColor = rgb(90, 0, 0) } }, 11.5, 3.0)
+local tagUni = tag({ { text = "UNIKAT", h = 0.6, color = WHITE, stroke = 4 }, { text = "#1/1", h = 0.4, color = GOLD, stroke = 3 } }, 10.8, 4.3)
+local tagOdds = tag({ { text = "1 IN", h = 0.4, color = WHITE }, { text = "100,000,000", h = 0.6, color = RED } }, 10.8, 3.2)
+local tagMil = tag({ { text = "+1,000,000", h = 0.62, color = GOLD, stroke = 4 }, { text = "/ HOUR", h = 0.38, color = WHITE } }, 12.2, 4.0)
+local tagRank = tag({ { text = "#1 RICHEST", h = 0.5, color = GOLD }, { text = "fennixol", h = 0.5, color = WHITE } }, 7.2, 2.4)
+local tagPlaque = tag({ { text = "GRANDPA'S SHOE", h = 0.55, color = WHITE }, { text = "+1 / HOUR", h = 0.45, color = GREY } }, 4.7, 1.2)
+local tagTitle = tag({ { text = "DIG A MUSEUM", h = 0.32, color = GOLD, stroke = 4 }, { text = "RELEASE:", h = 0.16, color = WHITE, stroke = 4 }, { text = "DECEMBER 20, 2026", h = 0.3, color = rgb(255, 70, 70), stroke = 6, strokeColor = rgb(0, 0, 0) }, { text = "PLAYTEST IN OUR DISCORD", h = 0.22, color = WHITE, stroke = 5 } }, 3.44, 1.5)
+tagMuseum = tag({ { text = "MUSEUM", h = 1, color = GOLD, stroke = 3 } }, 5.8, 1.2)
+local tagShop = tag({ { text = "TOOL SHOP", h = 1, color = WHITE, stroke = 3 } }, 6.5, 1.2)
 local function bubble(text)
 	local holder = part({ Size = V3(0.2, 0.2, 0.2), Transparency = 1, CFrame = FAR, CastShadow = false })
 	local bb = Instance.new("BillboardGui"); bb.Size = UDim2.fromScale(0.62 * #text + 1.2, 1.5); bb.LightInfluence = 0; bb.Parent = holder
@@ -521,10 +540,11 @@ local function shotCam(t)
 	return CFrame.lookAt(V3(0, g + 20, 0), V3(0, g, -45)), 60
 end
 
+local baseBright, baseExpo = Lighting.Brightness, Lighting.ExposureCompensation
 local function light(clock, bright, tint, expo)
-	Lighting.ClockTime = clock; Lighting.Brightness = bright; Lighting.ExposureCompensation = expo or 0
+	Lighting.ClockTime = clock; Lighting.Brightness = baseBright * bright; Lighting.ExposureCompensation = baseExpo + (expo or 0)
 	for _, c in Lighting:GetChildren() do
-		if c:IsA("ColorCorrectionEffect") then c.TintColor = tint; c.Brightness = 0.02; c.Contrast = 0.06; c.Saturation = 0.2 end
+		if c:IsA("ColorCorrectionEffect") then c.TintColor = tint end
 		if c:IsA("DepthOfFieldEffect") then c.Enabled = false end
 	end
 end
@@ -532,9 +552,9 @@ local DAYTINT, NIGHTTINT, EVETINT = Color3.new(1, 1, 1), rgb(150, 170, 255), rgb
 local allActors = { me, teacher, friend, table.unpack(extras) }
 
 local function render(t)
-	if t >= 25.0 and t < 27.0 then light(0.5, 1.6, NIGHTTINT, 0.6)
-	elseif t >= 27.0 and t < S[7] then light(17.4, 2.2, EVETINT, 0.1)
-	else light(13.0, 1.9, DAYTINT, -0.15) end
+	if t >= 25.0 and t < 27.0 then light(0.5, 0.9, NIGHTTINT, 0.5)
+	elseif t >= 27.0 and t < S[7] then light(17.4, 1.0, EVETINT, 0)
+	else light(14.2, 1.0, DAYTINT, 0) end
 
 	local c, fov = shotCam(t)
 	local pull = workspace:GetAttribute('FilmPull') or 4.5
@@ -665,7 +685,7 @@ local function render(t)
 	end
 	showTag(tagRank, mus and (base * CF(0, 9.3, 0)).Position or nil, (t < S[12]) and pop(t, S[10] + 0.25) or 0)
 	showTag(tagPlaque, mus and (base * CF(4.6, 4.6, 0)).Position or nil, (t >= 47.4 and t < S[12]) and pop(t, 47.5) or 0)
-	showTag(tagTitle, (t >= S[12]) and (cam.CFrame * CF(0, 6.5, -44)).Position or nil, pop(t, S[12] + 0.35))
+	showTag(tagTitle, (t >= S[12]) and (cam.CFrame * CF(0, 1.03, -7)).Position or nil, pop(t, S[12] + 0.35) * math.tan(math.rad(72.5) / 2) / math.tan(math.rad(cam.FieldOfView) / 2))
 
 	drawBursts(t)
 
