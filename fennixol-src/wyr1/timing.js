@@ -1,1 +1,1 @@
-window.TIMING={"total": 5.080208333333332, "lines": [{"id": "a", "text": "A million dollars, or one dollar doubled for thirty days?", "start": 0.05, "end": 2.332}, {"id": "g", "text": "B wins. Five hundred million dollars!", "start": 3.232, "end": 4.78}]}
+window.TIMING={"total": 5.0067916666666665, "lines": [{"id": "a", "text": "A million, or a dollar doubled for a month?", "start": 0.05, "end": 2.355}, {"id": "g", "text": "B wins. Half a billion!", "start": 3.105, "end": 4.507}]}
