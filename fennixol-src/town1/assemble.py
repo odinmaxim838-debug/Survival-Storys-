@@ -45,7 +45,7 @@ def film_frames(seg):
 def main():
     segs=json.load(open(sys.argv[1]));out=sys.argv[2];stills=len(sys.argv)>3
     enc=subprocess.Popen([FF,'-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i','mix.wav',
-        '-c:v','h264_nvenc','-preset','p6','-rc','vbr','-b:v','5500k','-maxrate','7500k','-bufsize','11M','-movflags','+faststart','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest',out],stdin=subprocess.PIPE)
+        '-c:v','h264_nvenc','-preset','p6','-rc','vbr','-b:v','12M','-maxrate','16M','-bufsize','24M','-tune','hq','-movflags','+faststart','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest',out],stdin=subprocess.PIPE)
     n=0;last=np.zeros((H,W,3),np.uint8);report=[]
     for seg in segs:
         n1=min(N,int(round(seg['b']*FPS)));got=0;cur=None;gen=film_frames(seg);nxt=next(gen,None);uniq=0

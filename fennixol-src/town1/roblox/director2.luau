@@ -360,7 +360,7 @@ for i = 1, 10 do rays[i] = part({ Size = V3(0.5, 0.5, 14), Color = rgb(255, 245,
 local rings = {}
 for i = 1, 4 do rings[i] = part({ Size = V3(0.08, 2, 2), Shape = Enum.PartType.Cylinder, Color = rgb(255, 60, 60), Material = NEON, Transparency = 0.4, CFrame = FAR, CastShadow = false }) end
 local lantern = part({ Size = V3(0.6, 0.9, 0.6), Color = rgb(255, 190, 100), Material = NEON, CFrame = FAR })
-do local l = Instance.new("PointLight"); l.Color = rgb(255, 170, 90); l.Range = 22; l.Brightness = 2.2; l.Shadows = true; l.Parent = lantern end
+do local l = Instance.new("PointLight"); l.Color = rgb(255, 170, 90); l.Range = 16; l.Brightness = 0.7; l.Shadows = true; l.Parent = lantern end
 local lanternHandle = part({ Size = V3(0.1, 0.5, 0.1), Color = rgb(30, 30, 30), CFrame = FAR })
 local stink = {}
 for i = 1, 7 do stink[i] = part({ Size = V3(0.5, 0.5, 0.5), Shape = Enum.PartType.Ball, Color = rgb(140, 200, 70), Transparency = 0.45, CFrame = FAR, CastShadow = false }) end
@@ -626,7 +626,7 @@ local function mood(a, b, k)                    -- blend two moods
 		lastNight = n
 		for _, e in lights do
 			local on = n > 0.45
-			if e.kind == "Lantern" then if e.l then e.l.Brightness = 1.8 end
+			if e.kind == "Lantern" then if e.l then e.l.Brightness = 0.7 end
 			else
 				e.p.Material = on and NEON or e.mat
 				e.p.Color = on and rgb(255, 190, 110) or rgb(255, 214, 150)
