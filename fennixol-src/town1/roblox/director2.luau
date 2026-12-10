@@ -352,7 +352,7 @@ do
 	local cl = Instance.new("PointLight"); cl.Color = rgb(255, 215, 110); cl.Range = 14; cl.Brightness = 2; cl.Parent = crown.parts[1].p
 	local rl = Instance.new("PointLight"); rl.Color = rgb(200, 140, 255); rl.Range = 12; rl.Brightness = 2; rl.Parent = roman.parts[1].p
 end
-local beam = part({ Size = V3(400, 1.2, 1.2), Shape = Enum.PartType.Cylinder, Color = WHITE, Material = NEON, Transparency = 0.6, CFrame = FAR, CastShadow = false })
+local beam = part({ Size = V3(400, 0.7, 0.7), Shape = Enum.PartType.Cylinder, Color = rgb(255, 238, 190), Material = NEON, Transparency = 0.3, CFrame = FAR, CastShadow = false })
 local glow = part({ Size = V3(0.1, 4, 4), Shape = Enum.PartType.Cylinder, Color = rgb(255, 240, 200), Material = NEON, CFrame = FAR, CastShadow = false })
 do local l = Instance.new("PointLight"); l.Color = rgb(255, 230, 170); l.Range = 30; l.Brightness = 0; l.Shadows = true; l.Parent = glow end
 local rays = {}
@@ -472,7 +472,7 @@ end
 
 local function tag(lines, studsW, studsH)
 	local holder = part({ Size = V3(0.2, 0.2, 0.2), Transparency = 1, CFrame = FAR, CastShadow = false })
-	local bb = Instance.new("BillboardGui"); bb.Size = UDim2.fromScale(studsW, studsH); bb.LightInfluence = 0; bb.MaxDistance = 2000; bb.Brightness = 1.3; bb.Parent = holder
+	local bb = Instance.new("BillboardGui"); bb.Size = UDim2.fromScale(studsW, studsH); bb.LightInfluence = 0; bb.MaxDistance = 2000; bb.Brightness = 1.3; bb.AlwaysOnTop = true; bb.Parent = holder
 	local scale = Instance.new("UIScale"); scale.Parent = bb
 	local labels = {}
 	local y = 0
@@ -514,6 +514,17 @@ local oldGui = player.PlayerGui:FindFirstChild("FilmGui"); if oldGui then oldGui
 local gui = Instance.new("ScreenGui"); gui.Name = "FilmGui"; gui.IgnoreGuiInset = true; gui.DisplayOrder = 999; gui.ResetOnSpawn = false; gui.Parent = player:WaitForChild("PlayerGui")
 local white = Instance.new("Frame"); white.Size = UDim2.fromScale(1, 1); white.BackgroundColor3 = Color3.new(1, 1, 1); white.BackgroundTransparency = 1; white.BorderSizePixel = 0; white.Parent = gui
 local black = Instance.new("Frame"); black.Size = UDim2.fromScale(1, 1); black.BackgroundColor3 = Color3.new(0, 0, 0); black.BackgroundTransparency = 1; black.BorderSizePixel = 0; black.Parent = gui
+local titleCard = Instance.new("Frame"); titleCard.AnchorPoint = Vector2.new(0.5, 0.5); titleCard.Position = UDim2.fromScale(0.5, 0.3); titleCard.Size = UDim2.fromScale(0.92, 0.2); titleCard.BackgroundTransparency = 1; titleCard.Visible = false; titleCard.Parent = gui
+local titleScale = Instance.new("UIScale"); titleScale.Parent = titleCard
+do
+	local y = 0
+	for _, ln in { { "DIG A MUSEUM", 0.32, GOLD, 4 }, { "RELEASE:", 0.16, WHITE, 4 }, { "DECEMBER 20, 2026", 0.3, rgb(255, 70, 70), 6 }, { "PLAYTEST IN OUR DISCORD", 0.22, WHITE, 5 } } do
+		local l = Instance.new("TextLabel"); l.BackgroundTransparency = 1; l.Size = UDim2.fromScale(1, ln[2]); l.Position = UDim2.fromScale(0, y); y += ln[2]
+		l.Font = Enum.Font.Arcade; l.TextScaled = true; l.Text = ln[1]; l.TextColor3 = ln[3]
+		local st = Instance.new("UIStroke"); st.Thickness = ln[4]; st.Color = Color3.new(0, 0, 0); st.Parent = l
+		l.Parent = titleCard
+	end
+end
 local marker = Instance.new("Frame"); marker.Size = UDim2.fromScale(1, 1); marker.BackgroundColor3 = Color3.fromRGB(255, 0, 255); marker.BorderSizePixel = 0; marker.Visible = false; marker.ZIndex = 5; marker.Parent = gui
 
 ---------------------------------------------------------------------------------------------------
@@ -580,15 +591,15 @@ local cc = Lighting:FindFirstChildOfClass("ColorCorrectionEffect") or Instance.n
 local dof = Lighting:FindFirstChildOfClass("DepthOfFieldEffect") or Instance.new("DepthOfFieldEffect", Lighting)
 local clouds = workspace.Terrain:FindFirstChildOfClass("Clouds") or Instance.new("Clouds", workspace.Terrain)
 local MOODS = {
-	morning = { clock = 7.9, bright = 2.0, amb = rgb(70, 66, 74), out = rgb(120, 112, 118), expo = -0.15, ad = 0.3, ah = 1.4, ac = rgb(214, 196, 170), adc = rgb(120, 104, 90), ag = 0.4, con = 0.12, sat = 0.08, tint = rgb(255, 238, 220), bl = 0.55, sr = 0.06, cl = 0.35, cd = 0.4, cc = rgb(255, 245, 235), night = 0 },
-	soft = { clock = 10.5, bright = 1.8, amb = rgb(70, 70, 78), out = rgb(118, 118, 126), expo = -0.2, ad = 0.32, ah = 1.2, ac = rgb(200, 205, 215), adc = rgb(110, 115, 125), ag = 0.2, con = 0.1, sat = 0.06, tint = rgb(250, 245, 240), bl = 0.45, sr = 0.04, cl = 0.45, cd = 0.45, cc = rgb(250, 250, 250), night = 0 },
+	morning = { clock = 7.9, bright = 1.6, amb = rgb(70, 66, 74), out = rgb(120, 112, 118), expo = -0.15, ad = 0.36, ah = 2.0, ac = rgb(214, 196, 170), adc = rgb(120, 104, 90), ag = 0.4, con = 0.1, sat = -0.2, tint = rgb(255, 232, 206), bl = 0.55, sr = 0.06, cl = 0.35, cd = 0.4, cc = rgb(255, 245, 235), night = 0 },
+	soft = { clock = 10.5, bright = 1.5, amb = rgb(70, 70, 78), out = rgb(118, 118, 126), expo = -0.2, ad = 0.36, ah = 1.9, ac = rgb(200, 205, 215), adc = rgb(110, 115, 125), ag = 0.2, con = 0.08, sat = -0.2, tint = rgb(252, 238, 222), bl = 0.45, sr = 0.04, cl = 0.45, cd = 0.45, cc = rgb(250, 250, 250), night = 0 },
 	cloudy = { clock = 13, bright = 1.1, amb = rgb(66, 70, 80), out = rgb(104, 108, 120), expo = -0.25, ad = 0.38, ah = 1.8, ac = rgb(176, 182, 194), adc = rgb(100, 104, 115), ag = 0, con = 0.08, sat = -0.18, tint = rgb(232, 238, 250), bl = 0.3, sr = 0, cl = 0.75, cd = 0.7, cc = rgb(200, 204, 212), night = 0 },
 	sad = { clock = 13, bright = 0.7, amb = rgb(56, 60, 72), out = rgb(84, 90, 104), expo = -0.35, ad = 0.45, ah = 2.6, ac = rgb(150, 158, 172), adc = rgb(80, 86, 98), ag = 0, con = 0.12, sat = -0.55, tint = rgb(205, 218, 240), bl = 0.2, sr = 0, cl = 0.92, cd = 0.85, cc = rgb(150, 154, 164), night = 0.3 },
 	night = { clock = 0.4, bright = 0.35, amb = rgb(26, 30, 48), out = rgb(44, 52, 84), expo = 0.25, ad = 0.42, ah = 1.6, ac = rgb(56, 64, 96), adc = rgb(30, 34, 54), ag = 0, con = 0.15, sat = -0.2, tint = rgb(176, 196, 255), bl = 0.9, sr = 0, cl = 0.85, cd = 0.8, cc = rgb(70, 76, 96), night = 1 },
 	dawn = { clock = 6.1, bright = 1.4, amb = rgb(70, 56, 60), out = rgb(130, 100, 100), expo = -0.05, ad = 0.38, ah = 1.8, ac = rgb(240, 170, 130), adc = rgb(150, 90, 80), ag = 0.8, con = 0.14, sat = 0.1, tint = rgb(255, 214, 190), bl = 0.8, sr = 0.18, cl = 0.4, cd = 0.4, cc = rgb(255, 210, 190), night = 0.2 },
 	shop = { clock = 16.8, bright = 1.0, amb = rgb(48, 38, 30), out = rgb(70, 60, 52), expo = 0.1, ad = 0.2, ah = 0.5, ac = rgb(200, 170, 140), adc = rgb(100, 80, 60), ag = 0, con = 0.12, sat = 0.04, tint = rgb(255, 226, 196), bl = 0.8, sr = 0, cl = 0.3, cd = 0.3, cc = rgb(255, 230, 210), night = 1 },
 	forest = { clock = 17.7, bright = 1.1, amb = rgb(54, 48, 62), out = rgb(90, 80, 100), expo = -0.1, ad = 0.55, ah = 2.2, ac = rgb(180, 150, 160), adc = rgb(90, 70, 86), ag = 0.5, con = 0.14, sat = -0.05, tint = rgb(240, 214, 230), bl = 0.6, sr = 0.25, cl = 0.3, cd = 0.3, cc = rgb(255, 200, 190), night = 0.6 },
-	dark = { clock = 19.4, bright = 0.3, amb = rgb(22, 24, 40), out = rgb(40, 40, 66), expo = 0.1, ad = 0.6, ah = 1.4, ac = rgb(50, 52, 84), adc = rgb(24, 24, 44), ag = 0, con = 0.18, sat = -0.15, tint = rgb(190, 196, 255), bl = 1.2, sr = 0, cl = 0.5, cd = 0.5, cc = rgb(60, 60, 80), night = 1 },
+	dark = { clock = 19.4, bright = 0.9, amb = rgb(60, 58, 84), out = rgb(84, 80, 118), expo = 0.95, ad = 0.6, ah = 1.4, ac = rgb(50, 52, 84), adc = rgb(24, 24, 44), ag = 0, con = 0.18, sat = -0.15, tint = rgb(190, 196, 255), bl = 1.2, sr = 0, cl = 0.5, cd = 0.5, cc = rgb(60, 60, 80), night = 1 },
 	reveal = { clock = 19.4, bright = 0.6, amb = rgb(60, 58, 70), out = rgb(90, 86, 110), expo = 0.25, ad = 0.45, ah = 1.0, ac = rgb(120, 110, 140), adc = rgb(60, 50, 80), ag = 0, con = 0.16, sat = 0.05, tint = rgb(255, 240, 220), bl = 1.4, sr = 0, cl = 0.3, cd = 0.3, cc = rgb(120, 110, 140), night = 1 },
 	golden = { clock = 17.2, bright = 1.9, amb = rgb(76, 62, 56), out = rgb(130, 110, 100), expo = -0.1, ad = 0.3, ah = 1.2, ac = rgb(255, 200, 150), adc = rgb(160, 110, 80), ag = 0.6, con = 0.12, sat = 0.12, tint = rgb(255, 226, 196), bl = 0.7, sr = 0.15, cl = 0.3, cd = 0.35, cc = rgb(255, 225, 200), night = 0.15 },
 	sunset = { clock = 17.85, bright = 1.6, amb = rgb(80, 56, 56), out = rgb(130, 96, 96), expo = 0, ad = 0.32, ah = 1.4, ac = rgb(255, 170, 130), adc = rgb(170, 90, 70), ag = 0.9, con = 0.14, sat = 0.15, tint = rgb(255, 214, 190), bl = 0.8, sr = 0.2, cl = 0.35, cd = 0.35, cc = rgb(255, 200, 180), night = 0.5 },
@@ -647,7 +658,7 @@ local function shoot(t, c, shake, focus)
 	local look = c.look + V3(math.noise(t * 0.5, 7.7) * shake * 0.6, math.noise(t * 0.5, 9.1) * shake * 0.6, 0)
 	cam.CameraType = Enum.CameraType.Scriptable
 	cam.CFrame = CFrame.lookAt(pos, look)
-	cam.FieldOfView = c.fov
+	cam.FieldOfView = math.deg(2 * math.atan(math.tan(math.rad(c.fov) / 2) * (workspace:GetAttribute("FilmFovK") or 2.0)))
 	dof.Enabled = true
 	dof.FocusDistance = focus or (pos - look).Magnitude
 	dof.InFocusRadius = math.max(4, dof.FocusDistance * 0.35)
@@ -675,9 +686,11 @@ end
 FACES.blinkL = {}
 local function yawTo(from, to) return math.deg(math.atan2(-(to.X - from.X), -(to.Z - from.Z))) end
 
+local titleK = 0
 local function render(t)
 	posed = {}
-	CAMK = (t >= S[7] and t < 33.6) and 1.0 or 1.35
+	titleK = 0
+	CAMK = (t >= S[7] and t < 33.6) and 1.0 or 1.0
 	local fade = 0
 	local rainAmt = 0
 	local shoeHeld = false
@@ -803,7 +816,7 @@ local function render(t)
 		end
 		tagDay.labels[1].Text = (t < 27.9) and "DAY 7" or "DAY 30"
 		showTag(tagDay, YARD + V3(-1, 9.5, -4), pop(t, (t < 27.9) and 26.65 or 27.9) * (1 + 0.03 * math.sin(t * 9)))
-		shoot(t, keyCam(t, { K(26.6, YARD + V3(16, 13, -12), YARD + V3(1, 1, 0), 50), K(S[7], YARD + V3(14, 22, -6), YARD + V3(1, 0, 0), 52) }), 0.02)
+		shoot(t, keyCam(t, { K(26.6, YARD + V3(5, 17, 3), YARD + V3(1.5, 0, 0), 50), K(S[7], YARD + V3(7, 25, 7), YARD + V3(1.5, 0, 0), 54) }), 0.02)
 	elseif t < 33.6 then
 		-------- H: the tool shop. All coins into better tools.
 		mood("shop")
@@ -823,14 +836,18 @@ local function render(t)
 			local on = t >= 29.9 + i * 0.05 and t < 31.5
 			c.CFrame = on and (CF(3029.6 + (i % 3) * 0.3, SHOPF + 2.92 + math.floor(i / 3) * 0.12, -50.5 + (i % 4) * 0.3) * ANG(0, i, rad(90))) or FAR
 		end
-		shoot(t, keyCam(t, { K(S[7], V3(3022.2, SHOPF + 3.6, -53.4), SHOP + V3(1.2, 3, 0.4), 46), K(30.6, V3(3023.6, SHOPF + 3.2, -52.8), SHOP + V3(1.6, 3, 0.2), 42), K(31.6, V3(3024.2, SHOPF + 2.6, -47.4), SHOP + V3(0.4, 3.4, 0), 40), K(33.6, V3(3024.6, SHOPF + 2.2, -47.8), SHOP + V3(0.2, 3.8, 0), 36) }), 0.03)
+		if t < 30.8 then
+			shoot(t, keyCam(t, { K(S[7], V3(3032.4, SHOPF + 4.6, -55.2), V3(3028.2, SHOPF + 3.1, -49.8), 50), K(30.8, V3(3032.2, SHOPF + 4.4, -54.6), V3(3028.0, SHOPF + 3.1, -49.8), 46) }), 0.03)
+		else
+			shoot(t, keyCam(t, { K(30.8, V3(3030.4, SHOPF + 3.9, -52.8), SHOP + V3(0, 3.3, 0), 54), K(33.6, V3(3030.2, SHOPF + 3.7, -52.2), SHOP + V3(0, 3.5, 0), 48) }), 0.03)
+		end
 	elseif t < 36.3 then
 		-------- I: into the forest at dusk with the golden detector.
 		mood("forest")
 		tool = "gold"
 		local k = prog(t, 33.6, 36.3)
 		local pos = V3(3000.2, 0, lerp(-104, -126, k)); pos = V3(pos.X, groundY(pos.X, pos.Z), pos.Z)
-		put(me, pos, 180 + 0, function(p) A.walk(p, t, 0, 1.3, false); A.detect(p, t, 0, 2.4) end, { { (t > 34.4) and "hopeful" or "determined", 1 } }, t, 1)
+		put(me, pos, 0, function(p) A.walk(p, t, 0, 1.3, false); A.detect(p, t, 0, 2.4) end, { { (t > 34.4) and "hopeful" or "determined", 1 } }, t, 1)
 		shoot(t, keyCam(t, { K(33.6, pos + V3(-3.5, 2.2, -7.5), pos + V3(0, 2.6, 0), 46), K(36.3, pos + V3(-2.6, 1.6, -6.4), pos + V3(0, 2.4, 0), 44) }), 0.06)
 	elseif t < S[9] then
 		-------- J: the clearing. The detector screams. Flash.
@@ -853,7 +870,7 @@ local function render(t)
 		end
 		local shake = 0.05 + 0.25 * k
 		if t < 37.9 then
-			shoot(t, keyCam(t, { K(36.3, UNI + V3(2.8, 1.0, 4.4), pos + V3(0, 1.6, -1), 44), K(37.9, UNI + V3(2.0, 0.9, 3.2), UNI + V3(0, 0.6, 0), 40) }), shake)
+			shoot(t, keyCam(t, { K(36.3, UNI + V3(3.4, 2.8, 4.6), pos + V3(0, 2.4, 0), 48), K(37.9, UNI + V3(2.6, 2.4, 3.6), pos + V3(0.4, 2.0, -0.6), 44) }), shake)
 		else
 			shoot(t, keyCam(t, { K(37.9, UNI + V3(6, 2.4, 7.5), pos + V3(0, 2.4, 0), 50), K(S[9], UNI + V3(4.6, 2.2, 6), pos + V3(0, 3.0, 0), 44) }), shake)
 		end
@@ -865,7 +882,7 @@ local function render(t)
 		put(me, pos, yawTo(pos, UNI), function(p) if t < 41.4 then A.shock(p, t, 0, 1) else A.cheer(p, t, 0) end end, { { (t < 41.4) and "shock" or "joy", 1 } }, t, 1)
 		place(unikat, CF(uniPos + V3(0, math.sin(t * 1.8) * 0.25, 0)) * ANG(0, t * 1.4, rad(8)), 1.25)
 		beam.CFrame = CF(uniPos.X, uniPos.Y + 203.5, uniPos.Z) * ANG(0, 0, rad(90))
-		glow.Size = V3(0.1, 9, 9); glow.Transparency = 0.2; glow.CFrame = CF(UNI + V3(0, 0.12, 0)) * ANG(0, 0, rad(90))
+		glow.Size = V3(0.1, 9, 9); glow.Transparency = 0.6; glow.CFrame = CF(UNI + V3(0, 0.12, 0)) * ANG(0, 0, rad(90))
 		glow:FindFirstChildOfClass("PointLight").Brightness = 3
 		showTag(tagUni, uniPos + V3(0, 6.2, 0), (not stage2) and pop(t, 40.1) or 0)
 		showTag(tagMil, uniPos + V3(0, 5.6, 0), stage2 and pop(t, 43.36) * (1 + 0.03 * math.sin(t * 10)) or 0)
@@ -879,65 +896,68 @@ local function render(t)
 				put(a, p0, yawTo(p0, UNI), function(p) if arriving then A.walk(p, t, i * 0.3, 2.2) else A.shock(p, t, i, 1) end end, { { "shock", 1 } }, t, i)
 				showHeld(a, "shovel", false)
 			end
-			shoot(t, keyCam(t, { K(42.9, UNI + V3(-9, 3.4, 16), UNI + V3(1, 3.2, 3), 52), K(S[10], UNI + V3(-7, 6.4, 19), uniPos + V3(0, -1, 0), 56) }), 0.04)
+			shoot(t, keyCam(t, { K(42.9, UNI + V3(3, 3.6, -9), UNI + V3(0, 3.4, 4), 52), K(S[10], UNI + V3(2, 6, -11), uniPos + V3(0, -1, 3), 56) }), 0.04)
 		else
 			local a0 = lerp(30, 80, smooth(prog(t, S[9], 42.9)))
 			local c = UNI + V3(math.sin(rad(a0)) * 9.5, lerp(1.2, 2.6, prog(t, S[9], 42.9)), math.cos(rad(a0)) * 9.5)
-			shoot(t, { pos = c, look = uniPos + V3(0, -0.6, 0), fov = lerp(56, 48, prog(t, S[9], 42.9)) }, 0.04)
+			shoot(t, { pos = c, look = uniPos + V3(-0.8, -1.4, 1.6), fov = lerp(56, 48, prog(t, S[9], 42.9)) }, 0.04)
 		end
 	elseif t < S[11] then
 		-------- M: the museum, golden hour. The kid with the shoe is now the richest.
 		mood("golden")
+		tool = "none"
 		local p0 = MUSE + V3(-3.2, 0, 1)
-		put(me, p0, 180, function(p) A.idle(p, t, 0); A.wave(p, t, 0) end, { { "joy", 1 } }, t, 1)
+		put(me, p0, 0, function(p) A.idle(p, t, 0); A.wave(p, t, 0) end, { { "joy", 1 } }, t, 1)
 		place(bigPed, CF(MUSE + V3(1.2, 0, 2.6))); place(smallPed, CF(MUSE + V3(5.6, 0, 2.6)))
-		place(unikat, CF(MUSE + V3(1.2, 5.6 + math.sin(t * 1.8) * 0.12, 2.6)) * ANG(0, t * 1.4, rad(8)), 0.62)
+		place(unikat, CF(MUSE + V3(1.2, 4.9 + math.sin(t * 1.8) * 0.12, 2.6)) * ANG(0, t * 1.4, rad(8)), 0.62)
 		place(shoe, CF(MUSE + V3(5.6, 2.75, 2.6)) * ANG(0, rad(200) + t * 0.5, 0), 0.9)
 		stinkAt(t, MUSE + V3(5.6, 2.7, 2.6), 0.6)
-		showTag(tagRank, MUSE + V3(-3.2, 7.4, 1), pop(t, S[10] + 0.3))
+		showTag(tagRank, MUSE + V3(-3.2, 6.9, 1), pop(t, S[10] + 0.3))
 		showTag(tagPlaque, MUSE + V3(5.6, 4.6, 2.6), pop(t, 47.4))
-		local crowd = { { extras[1], -6, -6 }, { extras[2], -2, -7.5 }, { extras[3], 2.5, -7 }, { extras[4], 6, -6.2 }, { extras[5], -4, -10 }, { extras[6], 1, -10.5 }, { extras[7], 5, -10 } }
+		local crowd = { { extras[1], -12.5, -5.5 }, { extras[2], -3.0, -11 }, { extras[3], 4.2, -4.2 }, { extras[4], 7.4, -3.2 }, { extras[5], -7.5, -11.5 }, { extras[6], 6.2, -7.0 }, { extras[7], 9.2, -6.0 } }
 		for i, r in crowd do
 			local pos = MUSE + V3(r[2], 0, r[3]); pos = V3(pos.X, groundY(pos.X, pos.Z), pos.Z)
 			put(r[1], pos, yawTo(pos, p0), function(p) A.cheer(p, t, i * 0.6) end, { { "joy", 1 } }, t, i)
 			showHeld(r[1], "shovel", false)
 		end
-		local tp = MUSE + V3(-9, 0, -3); tp = V3(tp.X, groundY(tp.X, tp.Z), tp.Z)
-		local fp = MUSE + V3(-10.6, 0, -1.4); fp = V3(fp.X, groundY(fp.X, fp.Z), fp.Z)
+		local tp = MUSE + V3(-6, 0, -5); tp = V3(tp.X, groundY(tp.X, tp.Z), tp.Z)
+		local fp = MUSE + V3(-7.6, 0, -3.6); fp = V3(fp.X, groundY(fp.X, fp.Z), fp.Z)
 		put(teacher, tp, yawTo(tp, p0) - 15, function(p) A.crossed(p, t, 0) end, { { "jealous", 1 } }, t, 2)
 		put(friend, fp, yawTo(fp, p0) + 10, function(p) A.crossed(p, t, 1) end, { { "jealous", 1 } }, t, 3)
 		showHeld(teacher, "shovel", false); showHeld(friend, "shovel", false)
 		if t < 47.4 then
-			shoot(t, keyCam(t, { K(S[10], MUSE + V3(-1, 3.2, -16), MUSE + V3(-1, 5, 1), 52), K(47.4, MUSE + V3(-4, 3.0, -10.5), MUSE + V3(-3.2, 4.6, 1), 44) }), 0.04)
+			shoot(t, keyCam(t, { K(S[10], MUSE + V3(1.5, 6.5, -13), MUSE + V3(-1, 4.2, 1), 52), K(47.4, MUSE + V3(0.6, 5.2, -8.8), MUSE + V3(-1.2, 5.0, 1.5), 46) }), 0.04)
 		else
-			shoot(t, keyCam(t, { K(47.4, MUSE + V3(-12.6, 3.4, -6.4), fp + V3(0.6, 3.8, 0.6), 40), K(S[11], MUSE + V3(-12.8, 3.6, -5.2), fp + V3(0.8, 4.0, 1.4), 36) }), 0.03)
+			shoot(t, keyCam(t, { K(47.4, MUSE + V3(-4.0, 4.3, 0.2), MUSE + V3(-6.8, 4.0, -4.3), 44), K(S[11], MUSE + V3(-4.6, 4.2, -0.6), MUSE + V3(-6.8, 4.1, -4.3), 38) }), 0.03)
 		end
 	elseif t < S[12] then
 		-------- N: close-up, a question to the viewer, a wink.
 		mood("golden", "sunset", prog(t, S[11], S[12]))
+		tool = "none"
 		local p0 = MUSE + V3(-3.2, 0, 1)
-		put(me, p0, 180, function(p) A.idle(p, t, 0); A.point(p, t, 0) end, { { (t > 49.9) and "smirk" or "happy", 1 } }, t, 1)
+		put(me, p0, 0, function(p) A.idle(p, t, 0); A.point(p, t, 0) end, { { (t > 49.9) and "smirk" or "happy", 1 } }, t, 1)
 		place(bigPed, CF(MUSE + V3(1.2, 0, 2.6))); place(smallPed, CF(MUSE + V3(5.6, 0, 2.6)))
-		place(unikat, CF(MUSE + V3(1.2, 5.6 + math.sin(t * 1.8) * 0.12, 2.6)) * ANG(0, t * 1.4, rad(8)), 0.62)
+		place(unikat, CF(MUSE + V3(1.2, 4.9 + math.sin(t * 1.8) * 0.12, 2.6)) * ANG(0, t * 1.4, rad(8)), 0.62)
 		place(shoe, CF(MUSE + V3(5.6, 2.75, 2.6)) * ANG(0, rad(200) + t * 0.5, 0), 0.9)
 		shoot(t, keyCam(t, { K(S[11], p0 + V3(0.6, 4.4, -6.4), p0 + V3(0, 4.5, 0), 34), K(S[12], p0 + V3(0.3, 4.5, -4.4), p0 + V3(0, 4.6, 0), 30) }), 0.025)
 	else
 		-------- O: end card. Crane up over the museum at sunset, title.
 		mood("sunset")
+		tool = "none"
 		local p0 = MUSE + V3(-3.2, 0, 1)
-		put(me, p0, 180, function(p) A.idle(p, t, 0); A.wave(p, t, 0) end, { { "joy", 1 } }, t, 1)
+		put(me, p0, 0, function(p) A.idle(p, t, 0); A.wave(p, t, 0) end, { { "joy", 1 } }, t, 1)
 		place(bigPed, CF(MUSE + V3(1.2, 0, 2.6))); place(smallPed, CF(MUSE + V3(5.6, 0, 2.6)))
-		place(unikat, CF(MUSE + V3(1.2, 5.6 + math.sin(t * 1.8) * 0.12, 2.6)) * ANG(0, t * 1.4, rad(8)), 0.62)
+		place(unikat, CF(MUSE + V3(1.2, 4.9 + math.sin(t * 1.8) * 0.12, 2.6)) * ANG(0, t * 1.4, rad(8)), 0.62)
 		place(shoe, CF(MUSE + V3(5.6, 2.75, 2.6)) * ANG(0, rad(200) + t * 0.5, 0), 0.9)
 		local crowd = { teacher, friend, extras[1], extras[2], extras[3], extras[4], extras[5], extras[6], extras[7] }
 		for i, a in crowd do
-			local pos = MUSE + V3(-12 + i * 2.6, 0, -7 - (i % 2) * 2.2); pos = V3(pos.X, groundY(pos.X, pos.Z), pos.Z)
+			local pos = MUSE + V3(-13 + i * 2.6, 0, -3.5 - (i % 2) * 1.8 - math.abs(i - 5) * 0.4); pos = V3(pos.X, groundY(pos.X, pos.Z), pos.Z)
 			put(a, pos, yawTo(pos, MUSE + V3(0, 0, 4)), function(p) A.cheer(p, t, i * 0.5) end, { { "joy", 1 } }, t, i)
 			showHeld(a, "shovel", false)
 		end
 		local k = smooth(prog(t, S[12], T.total - 0.3))
-		shoot(t, { pos = MUSE + V3(lerp(-2, 6, k), lerp(4.5, 26, k), lerp(-13, -44, k)), look = MUSE + V3(0, lerp(5, 9, k), 6), fov = lerp(52, 58, k) }, 0.02)
-		showTag(tagTitle, (cam.CFrame * CF(0, 1.03, -7)).Position, pop(t, S[12] + 0.35) * math.tan(rad(72.5) / 2) / math.tan(rad(cam.FieldOfView) / 2))
+		shoot(t, { pos = MUSE + V3(lerp(-2, 6, k), lerp(9.5, 26, k), lerp(-13, -44, k)), look = MUSE + V3(0, lerp(5, 9, k), 6), fov = lerp(52, 58, k) }, 0.02)
+		titleK = pop(t, S[12] + 0.35)
 		fade = prog(t, T.total - 0.25, T.total)
 	end
 
@@ -952,8 +972,8 @@ local function render(t)
 			local dt = t - bt
 			if dt >= 0 and dt < 0.45 and n < #rings then
 				n += 1
-				local s = 1.6 + dt * 14
-				rings[n].Size = V3(0.08, s, s); rings[n].Transparency = lerp(0.2, 1, dt / 0.45)
+				local s = 0.9 + dt * 5
+				rings[n].Size = V3(0.08, s, s); rings[n].Transparency = lerp(0.35, 1, dt / 0.45)
 				rings[n].CFrame = CF(gh.Position.X, groundY(gh.Position.X, gh.Position.Z) + 0.15, gh.Position.Z) * ANG(0, 0, rad(90))
 			end
 		end
@@ -969,6 +989,7 @@ local function render(t)
 	elseif t >= T.flash + 0.55 and t < T.flash + 1.2 then wa = 1 - prog(t, T.flash + 0.55, T.flash + 1.2) end
 	white.BackgroundTransparency = 1 - wa
 	black.BackgroundTransparency = 1 - fade
+	titleCard.Visible = titleK > 0; titleScale.Scale = math.max(0.01, titleK)
 end
 
 local function hideOwn()
