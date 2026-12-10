@@ -1,0 +1,12 @@
+Hook-Varianten (Bewertung 1-10), Folge 013:
+1 "5 doors kill you. 1 gives you $10,000,000." 9
+2 "Only 1 of 6 doors won't kill you. Pick." 7
+3 "$10,000,000 hides behind 1 door. 5 kill you." 8
+4 "Find the $10M door. 5 doors kill you." 8
+5 "6 doors. 5 deadly traps. 1 wins $10M." 7
+6 "Pick wrong and you're gone. Pick right: $10M." 7
+7 "Would you risk 5 deadly doors for $10,000,000?" 7
+8 "One door pays $10,000,000. Which one?" 6
+9 "You have 8 seconds. 5 doors kill you." 7
+10 "Which door? Not the axes. Not the acid." 5
+Gewaehlt: Nr. 1 (>=8), Gegenspieler = Todesfallen, Zahl = $10,000,000
