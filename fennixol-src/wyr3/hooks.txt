@@ -1,0 +1,12 @@
+WYR #1 Hook-Varianten (Score 1-10)
+1. Would you rather $3,000,000 now or $1 every second for a year?  (9: Zahl + Gegenspieler, 12 Woerter, Aufloesung rechenbar)
+2. $3 million today or a dollar per second for a year?  (8: kuerzer, aber ohne "wuerdest du")
+3. Pick: three million dollars or one dollar every second?  (7: Zeitraum fehlt)
+4. Most people choose wrong here: $3,000,000 or $1 a second?  (7: Clickbait, schwacher Gegenspieler)
+5. Would you take $3,000,000 and never wait?  (5: kein Gegenspieler)
+6. One dollar every second for a year, or $3 million now?  (8)
+7. Free money: $3M now or $1/sec for 365 days?  (6: Zahlenchaos)
+8. A million is nothing. Three million now or $1 per second?  (4: Aussage falsch/unklar)
+9. Would you rather be rich today or richer in a year?  (3: keine Zahl)
+10. $3,000,000 right now, or $1 every second for a year?  (9: bester, klar, 10 Woerter)
+GEWAEHLT: Nr. 10 (9/10) -> "$3,000,000 right now, or $1 every second for a year?"
