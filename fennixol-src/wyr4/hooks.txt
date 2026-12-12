@@ -1,0 +1,17 @@
+WYR #2 Hook-Varianten (Score 1-10)
+1. A million now, or a penny that doubles for thirty days?  (9: Zahl + Gegenspieler, 11 Woerter, Aufloesung ueberrascht)
+2. $1,000,000 now or a doubling penny? (6: Zeitraum fehlt)
+3. Would you rather have a million, or 1 cent doubled daily? (6: "daily" unklar, wirkt wie Quiz)
+4. Take $1,000,000 or a penny that doubles every day? (7: Zeitraum fehlt)
+5. Most people pick the million. Big mistake. (5: kein Gegenspieler, Clickbait)
+6. One penny, doubled for 30 days, or a million cash? (8: klar, aber Zahl erst spaet)
+7. Million dollars now vs a penny doubling for 30 days (8)
+8. Would you trust a penny with 30 days? (3: keine Zahl, unklar)
+9. A million today, or one cent that doubles daily for a month? (7)
+10. Free million, or a penny that doubles for thirty days? (8)
+GEWAEHLT: Nr. 1 (9/10) -> "A million now, or a penny that doubles for thirty days?"
+Rechnung (Cent): Tag n = 2^(n-1); Summe nach n Tagen = (2^n - 1)/100 Dollar.
+30 Tage: 1.073.741.823 ct = $10.737.418,23 | Tag 27: $1.342.177,27 (> 1 Mio; Tag 26: $671.088,63)
+35 Tage: 34.359.738.367 ct = $343.597.383,67 | Tag 30: $10.737.418,23 (> 10 Mio; Tag 29: $5.368.709,11)
+40 Tage: 1.099.511.627.775 ct = $10.995.116.277,75 | Tag 37: $1.374.389.534,71 (> 1 Mrd; Tag 36: $687.194.767,35)
+40 vs 30 Tage: (2^40-1)/(2^30-1) = 1024,0009 -> "1,024x"
