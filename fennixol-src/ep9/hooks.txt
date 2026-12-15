@@ -1,0 +1,12 @@
+Hook-Varianten (Bewertung 1-10), Folge "Mail is read out loud" (Crush Lily)
+1. In this town, mail is read out loud. My crush is here. -> 9 (Regel + Konflikt, Crush ab Sekunde 0 im Bild, offene Frage: liest die Stadt es / mag sie ihn?)
+2. In this town, love notes get read by the bell. Mine just left. -> 7
+3. I mailed my crush a love note. This town reads all mail out loud. -> 8 (zu lang, Regel erst spaet)
+4. Sixty seconds until the whole town hears my love note. -> 8 (kein "In this town")
+5. In this town, the mayor reads your mail. Mine says I like Lily. -> 7 (verraet Pointe)
+6. In this town, secrets get a bell. Mine rings in sixty seconds. -> 7
+7. In this town, mail is public. My crush is standing right there. -> 8
+8. My love note is in the mailbox. The bell reads it at noon. -> 6
+9. In this town, nothing stays secret. Not even my crush. -> 6
+10. In this town, mail is read out loud, and Lily is listening. -> 8
+Gewaehlt: Nr. 1 (9 Punkte, 12 Woerter).
