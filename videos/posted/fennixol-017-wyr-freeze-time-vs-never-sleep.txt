@@ -6,3 +6,4 @@ TikTok: Buffer-Post 6b2063c036e8decc6d0d85ea
 Instagram: Reel Media-ID 18117983738125764
 YouTube: https://www.youtube.com/watch?v=Nps1kD32Kfk
 Stimme: ElevenLabs Adam (eleven_v4), Tempo 1.1x. Laenge 60,5 s. Quellcode fennixol-src/wyr6.
+Hinweis 2026-12-15: lag faelschlich auf Kanal KI Survival Storys, muss auf Fennixol neu hochgeladen werden (Zapier-Throttle). Altes Video dort NOCH nicht geloescht.
