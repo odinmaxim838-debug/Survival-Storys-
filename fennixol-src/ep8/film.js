@@ -63,24 +63,24 @@ const UPV=new THREE.Vector3(0,1,0);
 function spk(head,c,nx,ny,nz,r,h){const n=new THREE.Vector3(nx,ny,nz).normalize();const m=cyl(0,r,h,c,n.x*.7,n.y*.66,n.z*.66,head,6);m.quaternion.setFromUnitVectors(UPV,n);m.position.addScaledVector(n,h*.32);return m}
 const QV=new THREE.Quaternion();
 function blade(head,c,pos,dir,w,len,thick=.38,roll=0){const g=gk('bl'+[w,len,thick],()=>{const k=new THREE.ConeGeometry(w,len,4,1);k.translate(0,len/2,0);return k});const m=new THREE.Mesh(g,M(c));m.castShadow=true;const d=new THREE.Vector3(...dir).normalize();m.quaternion.setFromUnitVectors(UPV,d);m.rotateY(roll+Math.PI/4);m.scale.set(1,1,thick);m.position.set(...pos);head.add(m);return m}
-function dome(head,c,y=.62){ell(.82,.5,.79,c,0,y,-.04,head);ell(.8,.7,.3,c,0,.1,-.52,head)}
-function spikeHair(head,c,tall=1){dome(head,c);
- // crown tufts up/back
- for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.2,r=.55;blade(head,c,[Math.cos(a)*r,.95,Math.sin(a)*r*.9-.05],[Math.cos(a)*.7,1.2,Math.sin(a)*.7],.3,1.0*tall*(.8+(i%3)*.15),.5,i)}
- blade(head,c,[0,1.0,0],[0,1,-.1],.3,1.25*tall,.5);
- // side tufts pointing out & down over the ears
- for(const sx of[-1,1])for(let k=0;k<3;k++)blade(head,c,[sx*.7,.55-k*.2,.1-k*.25],[sx*1.1,-.35-k*.1,-.1],.22,.7*tall,.5,k);
- // fringe: flat blades pointing forward/down at the hairline (above the eyes)
- for(let i=0;i<7;i++){const x=-.6+i*.2;blade(head,c,[x,.7,.52],[x*.5,-.4,1.0],.2,.52*tall+(i%2)*.12,.5,i)}
- // back tufts
- for(let i=0;i<4;i++)blade(head,c,[-.45+i*.3,.35,-.62],[(i-1.5)*.3,-.6,-.7],.24,.8*tall,.5,i)}
+function hemi(rx,ry,rz,c,x,y,z,p){const g=gk('hm',()=>new THREE.SphereGeometry(1,28,14,0,Math.PI*2,0,Math.PI/2));const m=new THREE.Mesh(g,M(c));m.scale.set(rx,ry,rz);m.position.set(x,y,z);m.castShadow=true;p.add(m);return m}
+const DY=.36,DX=.9,DYR=.78,DZ=.88;
+function dome(head,c){hemi(DX,DYR,DZ,c,0,DY,-.03,head);ell(.82,.72,.42,c,0,-.02,-.46,head);}
+function onDome(el,az){return[DX*Math.cos(el)*Math.cos(az),DY+DYR*Math.sin(el),DZ*Math.cos(el)*Math.sin(az)-.03]}
+function nrm(p){return[p[0]/(DX*DX),(p[1]-DY)/(DYR*DYR),(p[2]+.03)/(DZ*DZ)]}
+function spikeHair(head,c,tall=1,fringe=true){dome(head,c);
+ for(const[el,n,len,w]of[[.3,9,.62,.24],[.68,7,.7,.26],[1.0,4,.62,.26]])for(let i=0;i<n;i++){const az=i/n*Math.PI*2+el*3;if(Math.sin(az)>.55&&el<.5)continue;const p=onDome(el,az);const d=nrm(p);d[1]+=el<.5?-.55:.25;blade(head,c,p,d,w,len*tall*(.85+(i%3)*.15),.55,i)}
+ blade(head,c,onDome(1.45,0),[0,1,-.1],.3,.8*tall,.5);
+ // fringe over the forehead down to eye-top
+ if(fringe)for(let i=0;i<9;i++){const az=Math.PI*(.2+i*.07);const p=onDome(.38,az);const d=nrm(p);d[1]-=1.5;blade(head,c,p,d,.19,.46*tall+(i%3)*.06,.5,i)}
+ for(let i=0;i<5;i++)blade(head,c,[-.5+i*.25,.05,-.78],[(i-2)*.2,-1,-.5],.24,.7*tall,.5,i)}
 function avatar(o={}){OUTL=false;MATTE=true;RS=.18;const A=_avatar(o);MATTE=false;RS=1;return A}
 function _avatar(o={}){const skin=o.skin??0xd99a5b,shirt=o.shirt??0x1238d8,pants=o.pants??0x20232e;
  const g=new THREE.Group(),body=group(g);box(2,2,1,shirt,.16,0,3,0,body);o.stripe&&box(2.03,.28,1.03,o.stripe,.05,0,2.55,0,body);
  const limb=(x,y,c,c2)=>{const p=group(body,x,y,0);box(.96,2,.98,c,.16,0,-.85,0,p);c2&&box(.98,.55,1,c2,.12,0,-1.6,0,p);!c2&&box(1.02,.34,1.2,0x1a1a22,.14,0,-1.72,.1,p);return p};
  const aL=limb(-1.5,3.85,shirt,skin),aR=limb(1.5,3.85,shirt,skin),lL=limb(-.5,1.85,pants),lR=limb(.5,1.85,pants);
- const head=group(body,0,4.72,0);box(1.38,1.34,1.3,skin,.36,0,0,0,head);
- const FA=facesFor(o.id);const face=new THREE.Mesh(new THREE.PlaneGeometry(1.12,1.12),FA.smile);face.position.set(0,0,.658);head.add(face);
+ const head=group(body,0,4.72,0);{const hg=gk('head',()=>new RoundedBoxGeometry(1.42,1.34,1.32,8,.5));const hm=new THREE.Mesh(hg,M(skin));hm.castShadow=hm.receiveShadow=true;head.add(hm)}
+ const FA=facesFor(o.id);const fgeo=gk('facegeo',()=>{const q=new THREE.PlaneGeometry(1.12,1.12,24,24),p=q.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);const dx=Math.max(Math.abs(x)-.21,0),dy=Math.max(Math.abs(y)-.17,0);p.setZ(i,.16+Math.sqrt(Math.max(.25-dx*dx-dy*dy,0))+.006)}q.computeVertexNormals();return q});const face=new THREE.Mesh(fgeo,FA.smile);head.add(face);
  let nose=null;if(o.nose){nose=box(.24,.22,.2,0xe8222e,.08,0,.0,.72,head)}
  const hair=o.hair??0x17110f;const id=o.id;
  if(!id){box(1.5,.46,1.42,hair,.2,0,.72,0,head);box(1.5,.8,.4,hair,.16,0,.4,-.58,head);
@@ -90,9 +90,8 @@ function _avatar(o={}){const skin=o.skin??0xd99a5b,shirt=o.shirt??0x1238d8,pants
  const sole=()=>{for(const p of[lL,lR])box(1.04,.18,1.24,0xf4f4f4,.07,0,-1.82,.1,p)};
  if(id==='hero'){
   // spiky black hair + fringe + sideburns
-  spikeHair(head,hair,1);
-  for(const sx of[-1,1])box(.16,.55,.3,hair,.05,sx*.7,.0,.35,head);
-  box(1.58,.26,1.5,0xc81420,.08,0,.5,0,head);for(const sx of[-1,1]){const t=box(.22,.9,.12,0xc81420,.05,sx*.18,.1,-.76,head);t.rotation.z=sx*.35;t.rotation.x=.3}box(.34,.3,.2,0x8a0a14,.08,0,.5,-.76,head);
+  spikeHair(head,hair,1,false);
+  {const tb=torus(.93,.1,0xc81420,0,.42,-.02,head);tb.rotation.x=Math.PI/2;tb.scale.set(1,.98,1)}for(const sx of[-1,1]){const t=box(.22,.9,.12,0xc81420,.05,sx*.2,.1,-.92,head);t.rotation.z=sx*.35;t.rotation.x=.3}box(.34,.3,.2,0x8a0a14,.08,0,.52,-.9,head);
   chest(x=>{x.fillStyle='#e8eaff';x.beginPath();x.moveTo(80,0);x.lineTo(128,60);x.lineTo(176,0);x.closePath();x.fill();x.strokeStyle='#0a2090';x.lineWidth=7;x.stroke();
    x.fillStyle='#ffd21c';x.strokeStyle='#0a1a60';x.lineWidth=7;x.beginPath();for(let i=0;i<10;i++){const r=i%2?15:34,a=-Math.PI/2+i*Math.PI/5;x.lineTo(188+Math.cos(a)*r,100+Math.sin(a)*r)}x.closePath();x.fill();x.stroke();
    x.strokeStyle='#0a1a60';x.lineWidth=5;x.beginPath();x.moveTo(128,60);x.lineTo(128,170);x.stroke();x.fillStyle='#c8d0ff';x.fillRect(120,56,16,10);
@@ -125,13 +124,14 @@ function _avatar(o={}){const skin=o.skin??0xd99a5b,shirt=o.shirt??0x1238d8,pants
  }
 
  if(id==='lily'){
-  dome(head,hair,.64);ell(.86,1.6,.42,hair,0,-.8,-.5,head);
-  for(let i=0;i<9;i++){const x=-.66+i*.165;const c=cap(.19,2.1+(i%3)*.45,hair,x,-1.5,-.72,head);c.rotation.z=(i-4)*.04}
-  for(const sx of[-1,1]){for(let k=0;k<4;k++){const c=cap(.2,2.0+k*.3,hair,sx*(.76+k*.05),-1.0-k*.05,.0+k*.16,head);c.rotation.z=sx*(.04+k*.03);c.rotation.x=-.04}
-   const fr=cap(.2,1.7,hair,sx*.86,-1.6,.55,head);fr.rotation.z=sx*.12;fr.rotation.x=-.18}
-  // bangs: curtain with a part, stops above the eyes
-  for(let i=0;i<9;i++){const x=-.66+i*.165;const side=x<0?-1:1;blade(head,hair,[x,.76,.6],[x*.5+side*.12,-.5,1.0],.17,.5+(i%3)*.1,.5,i)}
-  for(let i=0;i<6;i++){const a2=i/6*Math.PI*2;blade(head,hair,[Math.cos(a2)*.5,.98,Math.sin(a2)*.5],[Math.cos(a2)*1.2,.5,Math.sin(a2)*1.2],.3,.3,.5,i)}
+  dome(head,hair);hemi(1.0,.9,1.0,hair,0,.3,-.1,head);ell(.9,1.5,.45,hair,0,-.9,-.55,head);
+  for(let i=0;i<10;i++){const x=-.72+i*.16;const c=cap(.2,2.2+(i%3)*.5,hair,x,-1.6,-.78,head);c.rotation.z=(i-4.5)*.035}
+  for(const sx of[-1,1]){for(let k=0;k<4;k++){const c=cap(.2,2.0+k*.3,hair,sx*(.8+k*.04),-1.0,.0+k*.12,head);c.rotation.z=sx*(.04+k*.02)}
+   for(let k=0;k<2;k++){const f=cap(.17,2.0+k*.5,hair,sx*(.78+k*.12),-1.5,.62+k*.12,head);f.rotation.z=sx*(.05+k*.05);f.rotation.x=-.08}}
+  for(let i=0;i<9;i++){const az=Math.PI*(.2+i*.075);const p=onDome(.4,az);const d=nrm(p);d[1]-=1.4;d[0]+=(i-4)*.04;blade(head,hair,p,d,.2,.5+(i%3)*.08,.5,i)}
+  for(const[x,l]of[[.35,.9],[.1,.75]])blade(head,hair,[x,.78,.62],[-.9,-.9,.5],.2,l,.5);
+  blade(head,hair,[-.55,.7,.62],[-.2,-1,.5],.18,.62,.5);
+  for(let i=0;i<7;i++){const az=i/7*Math.PI*2;const p=onDome(.8,az);blade(head,hair,p,[p[0],1.4,p[2]],.3,.2,.6,i)}
   chest(x=>{x.fillStyle='#fff';x.beginPath();x.moveTo(84,0);x.lineTo(128,92);x.lineTo(172,0);x.closePath();x.fill();
    x.fillStyle='#16161c';x.strokeStyle='#000';x.lineWidth=4;x.beginPath();x.moveTo(110,26);x.lineTo(146,26);x.lineTo(140,180);x.lineTo(128,196);x.lineTo(116,180);x.closePath();x.fill();x.stroke();
    x.fillStyle='#0c0c10';x.beginPath();x.moveTo(60,0);x.lineTo(112,150);x.lineTo(90,170);x.lineTo(20,30);x.closePath();x.fill();x.beginPath();x.moveTo(196,0);x.lineTo(144,150);x.lineTo(166,170);x.lineTo(236,30);x.closePath();x.fill()});
