@@ -7,3 +7,11 @@ pop-1/2          Text        vidIQ pop-drop-01/02
 metallic-riser   Reveals     selbst synthetisiert (numpy), nicht in Bibliothek
 bell-ding-1/2    CTA         vidIQ ding-bell-heavy-01/02
 Alle Dateien: mono WAV, 48 kHz.
+
+Set 2 (zweites Referenzvideo: Core / Among Us / Riser / Pop+Click / Glitch / Money)
+core-hit   Statement   vidIQ boom-dramatic-reveal-01 (Ersatz fuer "Core")
+riser      Build       = metallic-riser (selbst synthetisiert)
+pop-1..2   Pop-ups     siehe oben; click = vidIQ click-soft-01
+glitch     Transition  vidIQ glitch-power-up-01
+money      Money       vidIQ fun-cha-ching-01
+Among Us:  nicht enthalten (Spiel-Sound, nicht in Bibliothek)
