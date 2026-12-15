@@ -75,7 +75,7 @@ function spikeHair(head,c,tall=1,fringe=true){dome(head,c);
  if(fringe)for(let i=0;i<9;i++){const az=Math.PI*(.2+i*.07);const p=onDome(.38,az);const d=nrm(p);d[1]-=1.5;blade(head,c,p,d,.19,.46*tall+(i%3)*.06,.5,i)}
  for(let i=0;i<5;i++)blade(head,c,[-.5+i*.25,.05,-.78],[(i-2)*.2,-1,-.5],.24,.7*tall,.5,i)}
 function avatar(o={}){OUTL=false;MATTE=true;RS=.18;const A=_avatar(o);MATTE=false;RS=1;return A}
-function _avatar(o={}){const skin=o.skin??0xd99a5b,shirt=o.shirt??0x1238d8,pants=o.pants??0x20232e;
+function _avatar(o={}){const skin=o.skin??0xedbb8a,shirt=o.shirt??0x1238d8,pants=o.pants??0x20232e;
  const g=new THREE.Group(),body=group(g);box(2,2,1,shirt,.16,0,3,0,body);o.stripe&&box(2.03,.28,1.03,o.stripe,.05,0,2.55,0,body);
  const limb=(x,y,c,c2)=>{const p=group(body,x,y,0);box(.96,2,.98,c,.16,0,-.85,0,p);c2&&box(.98,.55,1,c2,.12,0,-1.6,0,p);!c2&&box(1.02,.34,1.2,0x1a1a22,.14,0,-1.72,.1,p);return p};
  const aL=limb(-1.5,3.85,shirt,skin),aR=limb(1.5,3.85,shirt,skin),lL=limb(-.5,1.85,pants),lR=limb(.5,1.85,pants);
@@ -332,7 +332,7 @@ window.renderFrame=function(t){
 if(window.LINEUP){const sc=new THREE.Scene();sc.background=new THREE.Color(0xf3d9b8);sc.add(new THREE.HemisphereLight(0xfff0dd,0x8a7a6a,1.3));const d=new THREE.DirectionalLight(0xffd29a,3.2);d.position.set(30,40,30);sc.add(d);
   const g0=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.MeshStandardMaterial({color:0xe8cfa6}));g0.rotation.x=-Math.PI/2;sc.add(g0);
   const row=(arr,z)=>arr.forEach((o,i)=>{o.position.set((i-(arr.length-1)/2)*(arr.length>4?7.5:9),0,z);sc.add(o)});
-  const LILY={id:'lily',shirt:0x15151c,pants:0xd8884a,skin:0xc8844e,hair:0x0c0a10};const av=[avatar({id:'hero',shirt:0x1238d8,stripe:0xf0a81c,band:0xc81420,nose:true,pack:0x2a8a4a}),avatar(LILY),avatar({id:'mayor',shirt:0x1b9a52,stripe:0xffc81c,hair:0xd8d8e0}),avatar({id:'kid',shirt:0xf0b41c,pants:0x1b4fd0,skin:0xffd7ae,hair:0x8a5a20})];const A=av.map(a=>{a.set('smile');a.pose(0,0,0,0,.15);return a.g});A.forEach((o,i)=>{o.position.set((i-1.5)*6.6,0,0);sc.add(o)});
+  const LILY={id:'lily',shirt:0x15151c,pants:0xe0a878,skin:0xd9a272,hair:0x0c0a10};const av=[avatar({id:'hero',shirt:0x1238d8,stripe:0xf0a81c,band:0xc81420,nose:true,pack:0x2a8a4a}),avatar(LILY),avatar({id:'mayor',shirt:0x1b9a52,stripe:0xffc81c,hair:0xd8d8e0}),avatar({id:'kid',shirt:0xf0b41c,pants:0x1b4fd0,skin:0xffd7ae,hair:0x8a5a20})];const A=av.map(a=>{a.set('smile');a.pose(0,0,0,0,.15);return a.g});A.forEach((o,i)=>{o.position.set((i-1.5)*6.6,0,0);sc.add(o)});
   const an=[cat(),dog(),horse(0x8a5a30),umbrella(),bellFrame()];an[2].scale.setScalar(.8);an[3].position.y=0;an[4].scale.setScalar(.6);an.forEach((o,i)=>{o.position.set((i-2)*11,0,-16);sc.add(o)});
   const el=elephant();el.scale.setScalar(.6);el.position.set(10,0,-34);sc.add(el);const cr=car(0xe8461c);cr.position.set(-14,0,-34);sc.add(cr);if(window.LINEUP==1){an.forEach(o=>o.visible=false);el.visible=cr.visible=false}else A.forEach(o=>o.visible=false);
   composer.passes[0].scene=sc;const cx=window.LX||0;an.forEach(o=>o.rotation.y=.7);if(window.LC)look(V(cx+(window.LH||0),5.5,9),V(cx+(window.LH||0),4.9,0),36);else if(window.LINEUP==1)look(V(cx,6,26),V(cx,3.4,0),50);else look(V(cx,9,24),V(cx,3.6,-16),52);composer.render();composer.passes[0].scene=town;return}
