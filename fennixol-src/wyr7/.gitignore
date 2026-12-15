@@ -1,0 +1,8 @@
+node_modules/
+*.wav
+*.jpg
+part*.mp4
+final.mp4
+out.mp4
+r*.log
+cl.txt
