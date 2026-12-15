@@ -59,6 +59,12 @@ function torus(R,r,c,x=0,y=0,z=0,p){const g=gk('t'+[R,r],()=>new THREE.TorusGeom
 function tube(pts,r,c,p,seg=24){const cv=new THREE.CatmullRomCurve3(pts.map(a=>new THREE.Vector3(...a)));const m=new THREE.Mesh(new THREE.TubeGeometry(cv,seg,r,10,false),_mat(c));m.castShadow=true;if(OUTL)m.add(new THREE.Mesh(new THREE.TubeGeometry(cv,seg,r+.08,10,false),outMat));p&&p.add(m);return m}
 const dk=c=>{const k=new THREE.Color(c);k.multiplyScalar(.7);return k.getHex()};
 // ---------- avatar (feet y~0, height ~5.5) ----------
+const UPV=new THREE.Vector3(0,1,0);
+function spk(head,c,nx,ny,nz,r,h){const n=new THREE.Vector3(nx,ny,nz).normalize();const m=cyl(0,r,h,c,n.x*.7,n.y*.66,n.z*.66,head,6);m.quaternion.setFromUnitVectors(UPV,n);m.position.addScaledVector(n,h*.32);return m}
+function spikeHair(head,c,tall=1){for(let i=0;i<9;i++){const a=i/9*Math.PI*2;spk(head,c,Math.cos(a)*.9,.55,Math.sin(a)*.9-.1,.24,.85*tall)}
+ for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.3;spk(head,c,Math.cos(a)*.5,1,Math.sin(a)*.5,.26,1.0*tall)}
+ spk(head,c,0,1,0,.28,1.15*tall);
+ for(let i=0;i<6;i++){spk(head,c,-.8+i*.32,1.1,.7,.2,.55*tall)}}
 function avatar(o={}){OUTL=false;MATTE=true;RS=.18;const A=_avatar(o);MATTE=false;RS=1;return A}
 function _avatar(o={}){const skin=o.skin??0xd99a5b,shirt=o.shirt??0x1238d8,pants=o.pants??0x20232e;
  const g=new THREE.Group(),body=group(g);box(2,2,1,shirt,.16,0,3,0,body);o.stripe&&box(2.03,.28,1.03,o.stripe,.05,0,2.55,0,body);
@@ -76,8 +82,7 @@ function _avatar(o={}){const skin=o.skin??0xd99a5b,shirt=o.shirt??0x1238d8,pants
  if(id==='hero'){
   // spiky black hair + fringe + sideburns
   box(1.52,.5,1.44,hair,.2,0,.72,0,head);box(1.5,.9,.4,hair,.16,0,.35,-.58,head);
-  for(let i=0;i<7;i++){const c=cyl(0,.2,.7+(i%3)*.18,hair,-.62+i*.21,1.02+(i%2)*.08,(i%3-1)*.18,head,6);c.rotation.z=(i-3)*.2;c.rotation.x=(i%2?.18:-.1)}
-  for(let i=0;i<4;i++){const c=cyl(0,.17,.5,hair,-.42+i*.28,.78,.62,head,5);c.rotation.x=1.2;c.rotation.z=(i-1.5)*.15}
+  spikeHair(head,hair,1);
   for(const sx of[-1,1])box(.16,.55,.3,hair,.05,sx*.7,.0,.35,head);
   box(1.58,.26,1.5,0xc81420,.08,0,.5,0,head);for(const sx of[-1,1]){const t=box(.22,.9,.12,0xc81420,.05,sx*.18,.1,-.76,head);t.rotation.z=sx*.35;t.rotation.x=.3}box(.34,.3,.2,0x8a0a14,.08,0,.5,-.76,head);
   chest(x=>{x.fillStyle='#e8eaff';x.beginPath();x.moveTo(80,0);x.lineTo(128,60);x.lineTo(176,0);x.closePath();x.fill();x.strokeStyle='#0a2090';x.lineWidth=7;x.stroke();
@@ -113,9 +118,11 @@ function _avatar(o={}){const skin=o.skin??0xd99a5b,shirt=o.shirt??0x1238d8,pants
  }
 
  if(id==='lily'){
-  box(1.52,.5,1.44,hair,.2,0,.72,0,head);box(1.5,3.0,.5,hair,.2,0,-1.0,-.58,head);
-  for(const sx of[-1,1]){box(.4,2.6,.5,hair,.14,sx*.8,-.8,.12,head)}
-  for(let i=0;i<7;i++)box(.24,.36+(i%2)*.14,.2,hair,.04,-.66+i*.22,.74-(i%2)*.06,.7,head).rotation.z=(i-3)*.08;
+  ell(.78,.55,.74,hair,0,.6,-.05,head);ell(.76,.9,.4,hair,0,-.2,-.5,head);
+  for(let i=0;i<9;i++){const x=-.62+i*.155;const c=cap(.17,2.0+(i%3)*.5,hair,x,-1.2,-.7,head);c.rotation.z=(i-4)*.035;c.rotation.x=.08}
+  for(const sx of[-1,1]){for(let k=0;k<3;k++){const c=cap(.17,2.1+k*.35,hair,sx*(.74+k*.08),-.95,.05+k*.14,head);c.rotation.z=sx*(.05+k*.04)}}
+  for(let i=0;i<8;i++){const x=-.6+i*.17;const c=cyl(.13,0,.5+(i%3)*.1,hair,x,.52-(i%3)*.04,.68,head,5);c.rotation.z=(i-3.5)*.12;c.rotation.x=-.12}
+  for(let i=0;i<5;i++){const c=cyl(0,.2,.6,hair,-.4+i*.2,1.0,-.05,head,5);c.rotation.z=(i-2)*.25}
   chest(x=>{x.fillStyle='#fff';x.beginPath();x.moveTo(84,0);x.lineTo(128,92);x.lineTo(172,0);x.closePath();x.fill();
    x.fillStyle='#16161c';x.strokeStyle='#000';x.lineWidth=4;x.beginPath();x.moveTo(110,26);x.lineTo(146,26);x.lineTo(140,180);x.lineTo(128,196);x.lineTo(116,180);x.closePath();x.fill();x.stroke();
    x.fillStyle='#0c0c10';x.beginPath();x.moveTo(60,0);x.lineTo(112,150);x.lineTo(90,170);x.lineTo(20,30);x.closePath();x.fill();x.beginPath();x.moveTo(196,0);x.lineTo(144,150);x.lineTo(166,170);x.lineTo(236,30);x.closePath();x.fill()});
@@ -125,8 +132,7 @@ function _avatar(o={}){const skin=o.skin??0xd99a5b,shirt=o.shirt??0x1238d8,pants
  }
  if(id==='kid'){
   box(1.52,.46,1.44,hair,.2,0,.72,0,head);box(1.5,.7,.4,hair,.16,0,.4,-.58,head);
-  for(let i=0;i<6;i++){const c=cyl(0,.22,.55,hair,-.6+i*.24,.98+(i%2)*.1,(i%3-1)*.25,head,6);c.rotation.z=(i-2.5)*.3;c.rotation.x=(i%2?.3:-.2)}
-  const cw=cyl(0,.16,.8,hair,.1,1.2,.1,head,6);cw.rotation.z=-.7;
+  spikeHair(head,hair,.8);
   chest(x=>{x.fillStyle='rgba(255,255,255,.9)';for(const yy of[40,100,160])x.fillRect(0,yy,256,26);x.fillStyle='#e8461c';x.strokeStyle='#7a1a08';x.lineWidth=6;x.beginPath();x.arc(128,128,40,0,7);x.fill();x.stroke();x.fillStyle='#fff';x.font='bold 56px sans-serif';x.textAlign='center';x.fillText('7',128,148)});
   for(const p of[aL,aR])box(1.0,.16,1.02,0xe8461c,.04,0,-.55,0,p);
   belt(0x2a1a10,0xc0c0c0);sole();
