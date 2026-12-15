@@ -46,36 +46,22 @@ function tube(pts,r,c,p,seg=24){const cv=new THREE.CatmullRomCurve3(pts.map(a=>n
 const dk=c=>{const k=new THREE.Color(c);k.multiplyScalar(.7);return k.getHex()};
 // ---------- avatar (feet y~0, height ~5.5) ----------
 function avatar(o={}){OUTL=true;const A=_avatar(o);OUTL=false;return A}
-function _avatar(o={}){const skin=o.skin??0xd99a5b,shirt=o.shirt??0x1238d8,pants=o.pants??0x20232e,hair=o.hair??0x17110f;
- const g=new THREE.Group(),body=group(g);box(2,2,1,shirt,.42,0,3,0,body);o.stripe&&box(2.03,.26,1.03,o.stripe,.1,0,2.6,0,body);
- box(2.06,.22,1.06,0x2a1a10,.1,0,2.1,0,body);box(.42,.3,.12,0xffc81c,.05,0,2.1,.55,body);box(.5,.55,.1,dk(shirt),.06,.5,3.25,.52,body);
- cyl(.3,.34,.4,skin,0,4.1,0,body);torus(.45,.13,dk(shirt),0,3.98,0,body).rotation.x=Math.PI/2;
- const limb=(x,y,arm,sg)=>{const p=group(body,x,y,0);
-  if(arm){ell(.62,.62,.62,shirt,0,0,0,p);cap(.45,.95,shirt,0,-.95,0,p);torus(.43,.1,dk(shirt),0,-1.55,0,p).rotation.x=Math.PI/2;ell(.44,.46,.44,skin,0,-1.96,.03,p);ell(.14,.2,.16,skin,-sg*.34,-1.84,.26,p)}
-  else{cap(.47,1.0,pants,0,-.95,0,p);torus(.45,.08,dk(pants),0,-1.55,0,p).rotation.x=Math.PI/2;ell(.6,.34,.82,0x1a1a22,0,-1.62,.2,p);ell(.62,.1,.84,0xf4f4f4,0,-1.82,.2,p)}return p};
- const aL=limb(-1.5,3.85,1,-1),aR=limb(1.5,3.85,1,1),lL=limb(-.5,1.85,0),lR=limb(.5,1.85,0);
- const head=group(body,0,4.78,0);box(1.42,1.36,1.3,skin,.32,0,0,0,head);
- const face=new THREE.Mesh(new THREE.PlaneGeometry(1.0,1.0),FACES.smile);face.position.set(0,-.02,.656);head.add(face);
- for(const sx of[-.75,.75])ell(.12,.2,.14,skin,sx,-.02,0,head);
- let nose=null;if(o.nose)nose=ell(.17,.17,.17,0xe8222e,0,-.12,.72,head);else ell(.11,.1,.1,skin,0,-.12,.73,head);
- if(o.bun){ell(.82,.56,.8,hair,0,.62,-.08,head);for(let i=0;i<5;i++)ell(.28,.3,.26,hair,-.52+i*.26,.88,.46,head);
-  ell(.46,.46,.46,hair,0,1.28,-.28,head);torus(.32,.08,0xe83b9c,0,1.0,-.28,head).rotation.x=1.2;
-  cap(.4,1.3,hair,0,-.5,-.66,head);for(const sx of[-.76,.76])cap(.19,.8,hair,sx,-.22,.12,head)}
- else{ell(.8,.52,.76,hair,0,.62,-.06,head);ell(.76,.62,.4,hair,0,.2,-.6,head);
-  for(let i=0;i<5;i++)ell(.27,.3,.26,hair,-.52+i*.26,.86+(i%2)*.06,.44,head);
-  for(let i=0;i<5;i++){const c=cyl(0,.26,.6,hair,-.5+i*.25,1.1+(i%2)*.06,(i%3-1)*.2,head,6);c.rotation.z=(i-2)*.22;c.rotation.x=(i%3-1)*.2}
-  for(const sx of[-.72,.72])ell(.14,.34,.22,hair,sx,.18,.34,head)}
- if(o.band){torus(.76,.1,o.band,0,.4,0,head).rotation.x=Math.PI/2;ell(.2,.16,.14,o.band,0,.4,-.8,head);for(const sx of[-1,1]){const t=cyl(0,.12,.7,o.band,sx*.14,.15,-.9,head,6);t.rotation.z=sx*.3}}
- if(o.glasses){for(const sx of[-.36,.36])torus(.22,.04,0x1a1a22,sx,.06,.7,head);cyl(.03,.03,.2,0x1a1a22,0,.08,.7,head,6).rotation.z=Math.PI/2}
- if(o.stache){for(const sx of[-.17,.17])ell(.2,.09,.1,hair,sx,-.3,.72,head)}
- if(o.pack){box(1.5,1.8,.6,o.pack,.28,0,3.1,-.8,body);for(const sx of[-.6,.6])box(.24,2,.1,0x222222,.05,sx,3.2,.52,body)}
+function _avatar(o={}){const skin=o.skin??0xd99a5b,shirt=o.shirt??0x1238d8,pants=o.pants??0x20232e;
+ const g=new THREE.Group(),body=group(g);box(2,2,1,shirt,.16,0,3,0,body);o.stripe&&box(2.03,.28,1.03,o.stripe,.05,0,2.55,0,body);
+ const limb=(x,y,c,c2)=>{const p=group(body,x,y,0);box(.96,2,.98,c,.16,0,-.85,0,p);c2&&box(.98,.55,1,c2,.12,0,-1.6,0,p);!c2&&box(1.02,.34,1.2,0x1a1a22,.14,0,-1.72,.1,p);return p};
+ const aL=limb(-1.5,3.85,shirt,skin),aR=limb(1.5,3.85,shirt,skin),lL=limb(-.5,1.85,pants),lR=limb(.5,1.85,pants);
+ const head=group(body,0,4.72,0);box(1.38,1.34,1.3,skin,.36,0,0,0,head);
+ const face=new THREE.Mesh(new THREE.PlaneGeometry(1.12,1.12),FACES.smile);face.position.set(0,0,.658);head.add(face);
+ let nose=null;if(o.nose){nose=box(.34,.3,.24,0xe8222e,.11,0,-.1,.72,head)}
+ const hair=o.hair??0x17110f;box(1.5,.46,1.42,hair,.2,0,.72,0,head);box(1.5,.8,.4,hair,.16,0,.4,-.58,head);
+ if(o.bun){box(.8,.7,.8,hair,.34,0,1.15,-.3,head)}else for(let i=0;i<5;i++)box(.5,.34,.55,hair,.16,-.5+i*.25,.98+(i%2)*.1,(i%3-1)*.2,head);
+ o.band&&box(1.56,.24,1.48,o.band,.08,0,.54,0,head);
  const a={g,body,head,face,nose,aL,aR,lL,lR,
   set(f){face.material=FACES[f]},
   pose(al=0,ar=0,ll=0,lr=0,spread=0){aL.rotation.set(al,0,-spread);aR.rotation.set(ar,0,spread);lL.rotation.set(ll,0,-spread*.15);lR.rotation.set(lr,0,spread*.15)},
   flail(t,ph=0,s=1){a.pose(Math.sin(t*5+ph)*.7*s-.4,Math.sin(t*5.6+ph+2)*.7*s-.4,Math.sin(t*4+ph)*.5*s,Math.sin(t*4.4+ph+3)*.5*s,1.5+Math.sin(t*3+ph)*.5*s)},
   rest(){a.pose();body.rotation.set(0,0,0);head.rotation.set(0,0,0)}};
  return a}
-// ---------- props & animals ----------
 function car(c){OUTL=true;const r=_car(c);OUTL=false;return r}
 function _car(c){const g=new THREE.Group();box(4,1.3,7,c,.55,0,1.4,0,g);box(3.5,1.3,3.6,c,.6,0,2.5,-.3,g);box(3.6,.85,3.1,0xaee4ff,.25,0,2.55,-.3,g);
  for(const x of[-2,2])for(const z of[-2.3,2.3]){const w=cyl(.8,.8,.6,0x15151a,x,.8,z,g,22);w.rotation.z=Math.PI/2;const h=cyl(.42,.42,.64,0xd8dce4,x,.8,z,g,14);h.rotation.z=Math.PI/2}
