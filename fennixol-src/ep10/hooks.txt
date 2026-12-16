@@ -1,0 +1,12 @@
+Hook-Varianten (Bewertung 1-10), Folge "Flower in sixty seconds" (Crush Lily)
+1. In this town, you give your crush a flower in sixty seconds. -> 9 (Regel + Zeitdruck, 12 Woerter, Frage: schafft er es?)
+2. In this town, flowers wilt in sixty seconds. Lily is thirty steps away. -> 8 (laenger als 12 Woerter)
+3. I have sixty seconds to give Lily this flower. -> 7 (kein "In this town")
+4. In this town, late flowers go to the mayor. Mine is late. -> 7
+5. In this town, a flower for your crush has a timer. -> 7
+6. Thirty steps. Sixty seconds. One flower. One crush. -> 7 (kein Regel-Satz)
+7. In this town, the mayor steals late flowers. Mine just wilted. -> 7
+8. In this town, no flower, no crush. Sixty seconds. -> 8
+9. In this town, love has a deadline. Sixty seconds. -> 6
+10. In this town, flowers must reach your crush before the bell. -> 7
+Gewaehlt: Nr. 1 (9 Punkte, 12 Woerter).

@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:LG;src:url(node_modules/@fontsource/luckiest-guy/files/luckiest-guy-latin-400-normal.woff2)}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:LG;background:#000}
+canvas{position:absolute;left:0;top:0;filter:saturate(1.12) contrast(1.05)}
+div{box-sizing:border-box}
+.a{position:absolute;text-align:center;white-space:nowrap}
+#cap{left:0;width:1080px;top:1340px;font-size:124px;-webkit-text-stroke:22px #111;paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+#hud{left:210px;width:660px;top:230px;height:170px;background:rgba(18,16,40,.9);border-radius:34px;color:#fff;padding:26px 34px;text-align:left}
+#hl{position:absolute;left:34px;top:30px;font-size:44px}#hv{position:absolute;right:34px;top:30px;font-size:44px}
+#bar{position:absolute;left:34px;right:34px;top:94px;height:46px;border-radius:23px;background:#35305c;overflow:hidden}#fill{height:46px;border-radius:23px}
+#bub{line-height:1.02;padding:22px 48px 14px;font-size:84px!important;background:#fff7b0;color:#111;border:9px solid #111;border-radius:70px;font-size:90px}
+#flash{left:0;top:0;width:1080px;height:1920px}
+#lines{left:0;top:0}
+#end{left:140px;width:800px;top:1620px;background:#ff1430;border:8px solid #111;border-radius:34px;color:#fff;font-size:66px;padding:26px 0 12px}
+#hook{left:0;width:1080px;top:230px;font-size:112px!important;color:#fff;font-size:104px;line-height:1.05;-webkit-text-stroke:20px #111;paint-order:stroke fill}
+.tg{font-size:54px;-webkit-text-stroke:12px #111;paint-order:stroke fill;transform:translate(-50%,-50%)}
+</style>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<canvas id="lines" class="a" width="1080" height="1920"></canvas>
+<div id="vig" class="a" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 52%,rgba(14,6,40,.42) 100%)"></div>
+<div id="grade" class="a" style="left:0;top:0;width:1080px;height:1920px;mix-blend-mode:soft-light;background:linear-gradient(105deg,rgba(60,110,255,.32) 0%,rgba(0,0,0,0) 45%,rgba(255,150,50,.38) 100%)"></div>
+<div id="flare" class="a" style="left:0;top:0;width:1080px;height:1920px;mix-blend-mode:screen;background:radial-gradient(ellipse 620px 760px at 112% 6%,rgba(255,200,120,.55),rgba(255,160,80,.18) 45%,rgba(0,0,0,0) 70%)"></div>
+<div id="flash" class="a"></div>
+<div id="hud" class="a"><span id="hl"></span><span id="hv"></span><div id="bar"><div id="fill"></div></div></div>
+<div id="bub" class="a"></div>
+<div id="cap" class="a"></div>
+<div id="hook" class="a">FLOWER FOR<br>MY <span style="color:#ff2a3c">CRUSH</span><br>IN 60 SECONDS</div>
+<div id="tg0" class="a tg"></div><div id="tg1" class="a tg"></div>
+<div id="end" class="a">YES OR NO? COMMENT!</div>
+<script src="timing.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="film.js"></script>
