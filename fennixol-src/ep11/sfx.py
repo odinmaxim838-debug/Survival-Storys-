@@ -17,42 +17,39 @@ def add(t,n,g=.4,end=False,maxd=None):
     if p<0:a=a[-p:];p=0
     a=a[:N-p];fx[p:p+len(a)]+=a
 tA,tB,tC,tD,tE,tF,tG,tH,tI,tJ=[L[i]['start'] for i in 'abcdefghij']
-wBell=W('f',3)
+wBell=W('f',13)
 add(0.0,'bass-impact',.7)
-add(W('hook',7)-.12,'pop-1',.35)       # Tag MY CRUSH
+add(W('hook',6)-.12,'pop-1',.35)       # Tag MY CRUSH
 for c in [tA,tB,tC,tD,tE,tF,tH,tJ]:add(c-.05,'whoosh-swish',.35)
 add(tG,'whoosh-swish',.3);add(tI-.05,'whoosh-swish',.3)
 add(tA+.2,'click',.5)                   # HUD startet
-add(W('a',9),'pop-2',.3)                # Tag LILY
-add(W('a',14),'pop-1',.3)               # Tag MAYOR
-add(W('b',6)-.02,'bass-impact',.5)      # HI LILY I UM boom
-add(W('b',11)+.1,'pop-2',.3)
-add(W('c',4),'pop-2',.35)               # Tag MIA
-add(W('c',7),'pop-1',.3)                # BLAH
-add(W('d',4)+.25,'whoosh-swish',.35)    # Eimer fliegt
-add(W('d',8)+.25,'pop-1',.4)            # Eimer sitzt
-add(W('d',10),'pop-2',.3)               # Tag GARY
-add(W('d',11)-.05,'bass-impact',.55);add(W('d',11)-.3,'whoosh-large',.35,end=False)  # Trompete
-add(W('d',16),'camera-flash',.35)       # Eimer fliegt weg
-add(W('e',2),'pop-2',.3)                # Tag HEART
-for i in (13,14,15):add(W('e',i)-.05,'click',.5)
-add(W('f',0),'camera-flash',.3)         # Zero
+add(W('a',3),'pop-2',.3)                # Tag LILY
+add(W('a',13),'pop-1',.3)               # Mayor Tag
+add(W('b',3)+.02,'pop-2',.4)            # Mia grabt
+add(W('b',12),'pop-1',.35)              # Twenty seconds gone
+add(W('c',3)-.1,'pop-2',.3)             # Tag DOG
+add(W('c',4),'camera-flash',.35)        # Hund schnappt Blume
+add(W('c',8)-.1,'whoosh-large',.4)
+add(W('d',7)-.3,'whoosh-swish',.3);add(W('d',7),'bass-impact',.55)  # Gary blockt
+add(W('d',10),'click',.5)
+add(W('e',1),'pop-2',.35);add(W('e',3),'pop-1',.35)
+add(W('e',10),'whoosh-swish',.3)
 add(wBell,'riser',.3,end=True)
-add(wBell-.02,'bell-ding',.8);add(wBell,'whoosh-large',.4,end=True)
-add(W('f',4)-.02,'bass-impact',.6)      # LILY I LIKE YOU
-add(W('g',1),'pop-1',.3)
-add(W('g',11),'pop-2',.3)               # Tag LILY
-add(W('g',15),'riser',.25,end=True)
-add(W('g',15),'among-us-sus',.55);add(W('g',15),'camera-flash',.3)
-add(W('h',7),'pop-1',.35)
-add(W('h',13)-.05,'pop-2',.4);add(W('h',13)-.2,'whoosh-swish',.3)
-add(W('i',7),'bell-ding',.6)
-add(W('j',2),'pop-2',.3)
-add(W('j',6),'pop-1',.35);add(W('j',6)+.15,'click',.4)
+add(wBell-.02,'bell-ding',.8);add(wBell,'bass-impact',.5);add(wBell-.05,'whoosh-large',.4,end=True)
+add(W('g',5),'riser',.25,end=True)
+add(W('g',5),'among-us-sus',.55);add(W('g',5),'camera-flash',.3)
+add(W('g',10),'pop-1',.3);add(W('g',11),'pop-2',.3)
+add(W('h',5),'pop-1',.35)
+add(W('h',9),'pop-2',.4);add(W('h',9)-.15,'whoosh-swish',.3)
+add(W('h',11),'pop-1',.35)
+add(W('i',0)+.1,'pop-2',.3)
+add(W('i',8),'bell-ding',.6)
+add(W('j',3),'pop-2',.35)
+add(W('j',10),'pop-1',.35);add(W('j',10)+.15,'click',.4)
 add(T['total']-1.0,'whoosh-swish',.3)
 # Musik
-trk='../assets/music/warm-nights.mp3'
-subprocess.run(['python3','../assets/music/bed.py',trk,str(T['total']),'bed.wav','10','-34'],check=True)
+trk='../assets/music/dust-collector-slowed.mp3'
+subprocess.run(['python3','../assets/music/bed.py',trk,str(T['total']),'bed.wav','40','-34'],check=True)
 mu,msr=sf.read('bed.wav');mu=mu.mean(1) if mu.ndim>1 else mu;mu=np.pad(mu,(0,max(0,N-len(mu))))[:N]
 k=int(.06*SR);ve=np.clip(np.convolve(np.abs(voN),np.ones(k)/k,'same')/.05,0,1)
 duck=1-.45*np.convolve(ve,np.ones(int(.2*SR))/(.2*SR),'same')

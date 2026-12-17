@@ -6,3 +6,9 @@ Held: blaues Shirt, rotes Stirnband. Running Gags: Mia (redet ununterbrochen), B
 Folgen: ep9 "Mail is read out loud" (Happy End: Lily hat auch einen Zettel geschickt).
 ep10 "Flower in sixty seconds" (Video 021): Lily bekommt die Blume ueber den Hund (Happy End, Mayor-Rivale mit Riesenstrauss, Gary frisst ihn). Neue Props: Blume (hero), Hund, Strauss.
 ep11 "Speakers shout your secrets" (Video 023): Hero muss Lily in 40 s etwas sagen, Stadtlautsprecher bruellt alles. Lily wusste es schon (Mia hat es ihr erzaehlt), sagt "I like you too" ueber den Lautsprecher (Happy End, peinlich-suess). Neue Props: Lautsprecher-Mast, Eimer, Schallringe, Zuschauer-Menge.
+
+NEUE VORGABEN (User 2026-12-17, nach Folge 021: "tote Storys, Main Character sieht Muell aus"):
+- Hero-Look neu (Basis ab fennixol-src/ep11, kopiere ep11 statt ep10): kurze braune Haare mit Pony, KEIN rotes Stirnband, KEINE rote Nase, Anime-Gesicht. Blaues Shirt bleibt.
+- Storys: mehr Action und Humor, wilde Gags/Chaos/Slapstick statt Aufzaehlung (Schritt 1,2,3). Echtes, komisches Szenario in der SCHULE (absurde Schulregel/Situation), Dialoge zwischen den Figuren.
+- Ende: der Crush (Lily) will am Schluss AUCH den Hauptcharakter (sie macht den Schritt / gesteht zuerst) - suess, kein Kuss.
+- Soundeffekt "core" nie benutzen.

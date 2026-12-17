@@ -1,10 +1,8 @@
 node_modules/
 *.wav
-part*.mp4
-video.mp4
-out.mp4
 st*.jpg
 sheet*.jpg
+part*.mp4
+final.mp4
 r1.log
 r2.log
-mix_raw.wav
