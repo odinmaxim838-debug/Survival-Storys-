@@ -19,7 +19,6 @@ def add(t,n,g=.4,end=False,maxd=None):
 tA,tB,tC,tD,tE,tF,tG,tH,tI,tJ=[L[i]['start'] for i in 'abcdefghij']
 wBell=W('f',13)
 add(0.0,'bass-impact',.7)
-add(W('hook',10)-.02,'core',.45)
 add(W('hook',6)-.12,'pop-1',.35)       # Tag MY CRUSH
 for c in [tA,tB,tC,tD,tE,tF,tH,tJ]:add(c-.05,'whoosh-swish',.35)
 add(tG,'whoosh-swish',.3);add(tI-.05,'whoosh-swish',.3)

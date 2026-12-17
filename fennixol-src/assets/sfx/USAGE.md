@@ -3,7 +3,7 @@ Dateien: WAV (16-bit, 44,1 kHz, stereo) in diesem Ordner, MP3 in mp3/. Alle Spit
 | Moment im Video                                   | Datei                         | Timing |
 |---------------------------------------------------|-------------------------------|--------|
 | Hook (erstes Wort/Titel erscheint, Sekunde 0)     | bass-impact                   | auf den ersten Frame |
-| Starke Aussage / Statement / Pointe-Satz          | core                          | auf das Schluesselwort |
+| Starke Aussage / Statement / Pointe-Satz          | KEIN core (User 2026-12-17: core nie benutzen); stattdessen pop-1/pop-2 oder nichts | - |
 | Unerwartete Enthuellung / Twist                   | among-us-sus (+ riser davor)  | Sus-Ton auf den Reveal-Frame |
 | Spannungsaufbau / Countdown / Aufloesung kommt    | riser (4-5 s)                 | Riser ENDET exakt am Reveal/Beat |
 | Szenenwechsel klein (Schnitt)                     | whoosh-swish                  | 0,1 s vor dem Schnitt |
@@ -16,3 +16,5 @@ Dateien: WAV (16-bit, 44,1 kHz, stereo) in diesem Ordner, MP3 in mp3/. Alle Spit
 | CTA / "Comment ..." / Outro-Karte                 | bell-ding                     | beim Erscheinen |
 Regeln: max. 2 SFX gleichzeitig, im Schnitt hoechstens alle 2-3 s einer, nie ueber der Stimme (SFX ca. 6-8 dB unter Stimmspitze, Impact/Riser/Core darf lauter sein), kein SFX waehrend wichtiges Wort gesprochen wird (davor oder danach setzen).
 Mix in sfx.py: Dateien laden (soundfile), per Zeitstempel (timing.js/Schnittzeiten) auf die Spur legen. Originale vom User: bell-ding, riser, among-us-sus, core (original/). Rest ist Ersatz und wird ersetzt, sobald der User weitere Originale liefert.
+
+USER-REGEL (2026-12-17): Den Soundeffekt 'core' in KEINEM Video mehr einsetzen.
