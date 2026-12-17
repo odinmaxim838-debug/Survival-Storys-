@@ -1,5 +1,5 @@
 # NEUE REGELN (Nutzer, 2026-12-17, gelten fuer jede neue Folge)
-- Held-Look: KEINE rote Clownsnase mehr (nose:false), Gesicht mit blauen Iris-Augen (FS.hero={iris:'#2f6fe0',bw:13}), siehe ep11/film.js. Blaues Shirt + rotes Stirnband bleiben.
+- Held-Look: gilt der neue Look aus fennixol-src/ep11/film.js (keine Clownsnase, Anime-Gesicht, kurze braune Haare). Nutzer wollte nur Gesicht/Nase fixen; Blaues Shirt bleibt.
 - Story: echter, ueberraschender Twist (nicht "sie wusste es schon"), mehr Action und Szenenwechsel (Orte wechseln, Verfolgungen, Missgeschicke, nie nur Standbild mit Sprechblasen), mehr Humor/absurdere Regeln.
 - Locations: SCHULE und ZUHAUSE (Klassenzimmer, Flur, Pausenhof, Wohnzimmer, Kueche, Zimmer) neu bauen, nicht nur die Strasse.
 - Ende: der Crush erwidert die Zuneigung am Ende (sie liebt ihn auch) - aber ueber einen echten Twist, nicht vorhersehbar.
