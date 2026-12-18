@@ -1,0 +1,13 @@
+node_modules/
+*/mp3/
+*/p?.mp4
+*/v.mp4
+*/out.mp4
+*/st*.jpg
+*/sheet*.jpg
+*/mix*.wav
+*/bed.wav
+*/vo.wav
+*/l.txt
+*/r?.log
+*/rw.py
