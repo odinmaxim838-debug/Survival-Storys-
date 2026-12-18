@@ -1,0 +1,12 @@
+Hook-Varianten (Bewertung 1-10), Folge "Bell rings when you lie" (Crush Lily, Schule)
+1. In this town, the bell rings when you lie. Lily just asked. -> 9 (Regel + Konflikt + Crush, 12 Woerter, offene Frage: klingelt es?)
+2. In this town, lying rings a bell. Lily asked if I like anyone. -> 8
+3. Lily asked who I like. The bell hears everything. -> 7 (keine Stadtregel)
+4. In this town, every lie goes DING. My crush is listening. -> 8
+5. In this town, the school bell tells the truth. Lily is next to me. -> 7
+6. One question. One bell. Lily is waiting. -> 7 (kein Regel-Satz)
+7. In this town, no lying in class. Lily just asked me something. -> 8
+8. In this town, lies ring a bell. I have sixty seconds. -> 7
+9. In this town, the truth is loud. Lily is right here. -> 6
+10. In this town, a bell catches every lie. Lily asked first. -> 8
+Gewaehlt: Nr. 1 (9 Punkte, 12 Woerter). Offene Schleife: Klingelt die Glocke? Twist: Mia haelt die Glocke, Lily hat sie bezahlt. Ende fuehrt zur Hook zurueck (Loop).
