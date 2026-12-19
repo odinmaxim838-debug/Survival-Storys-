@@ -20,3 +20,11 @@ NEUE VORGABEN (User 2026-12-17, nach Folge 021: "tote Storys, Main Character sie
 - Ende: der Crush (Lily) will am Schluss AUCH den Hauptcharakter (sie macht den Schritt / gesteht zuerst) - suess, kein Kuss.
 - Soundeffekt "core" nie benutzen.
 ep12 "The bell rings when you lie" (Video 025, Schule: Klassenzimmer + Flur): Lily fragt, ob er jemanden mag; bei jeder Luege klingelt es (LIES-Zaehler, 60-s-Klassen-Timer), Flucht in den Flur, Crash mit Buergermeister und Gary. Twist: Mia hat die ganze Zeit eine Handglocke hinter dem Ruecken, Lily hat sie mit 5 Dollar bezahlt; Lily sagt "not at all" (DING!) und gesteht dann (Happy End, suess). Neue Props: Klassenzimmer (Tafel, Pulte, Kinder), Flur (Spinde, NO RUNNING), Handglocke. Ton: ElevenLabs Adam, +2 Halbtoene, atempo 1.1 (75 s). Musik: fallen-down.
+
+# REHOOK-REGEL (User 2026-12-19, gilt fuer jede neue Folge)
+Rehooks = mehrere Mini-Hooks im Video, damit die Aufmerksamkeit nicht abfaellt. Zusaetzlich zum Start-Hook (Sekunde 0):
+- Alle 8-12 s ein Rehook: neue Frage, Gefahr, Enthuellung oder Wendung (z.B. "Und dann klingelte es nochmal.", "Das war nicht das Schlimmste.", "Aber er wusste nicht, wer zuschaut.").
+- Jeder Rehook hat Ton + Bild-Beat gleichzeitig: Kamera-/Szenenwechsel, SFX (riser/whoosh/impact, nie "core"), kurzer Untertitel-Akzent in Farbe.
+- Ein Rehook bei ca. 15-20 s (hier fallen die meisten ab) und einer bei ca. 40 s, plus Twist in den letzten 10 s.
+- Nach jedem Rehook wird die vorige Frage nicht sofort geloest, sondern eine neue geoeffnet (Open Loop), bis zum Twist.
+- Im .txt der Folge unter "Rehooks:" die Zeitstempel + Text auflisten (Pflicht), und in hooks.txt die Rehooks mit 1-10 bewerten (nur >=8 nutzen).
