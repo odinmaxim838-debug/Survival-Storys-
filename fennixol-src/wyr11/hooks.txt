@@ -1,0 +1,19 @@
+Hook variants (rated 1-10), WYR #9 Kurzformat (~36 s, 2 Runden): Mars forever vs 10,000 ft under the sea forever / 5 brutal truths vs only nice words (no better answer)
+1. Mars forever, or ten thousand feet underwater forever? - 9
+2. Live on Mars, or under the sea? - 6
+3. Leave Earth forever, or sink below it forever? - 7
+4. Mars forever, or the deep sea forever? - 8
+5. 140 million miles away, or 10,000 feet down? - 8
+6. One-way ticket to Mars, or one-way to the seabed? - 7
+7. Would you rather be the first on Mars? - 5
+8. Mars or the ocean floor, for life? - 7
+9. Never come home from Mars, or from the deep? - 6
+10. A new planet or a new abyss? - 5
+Chosen: 1 (9) - 7 Woerter, Zahl 10,000, Gegenspieler Mars, A und B ab Sekunde 0 im Bild.
+Numbers: R1 A average Earth-Mars distance 140,000,000 miles (Space.com: 140 million miles / 225 million km); B 10,000 feet down under the sea. R2 A 5 brutal truths (5 closest people x 1); B 50 yr x 365 d = 18,250 nice words (1 per day). No comparison factors, no verdict.
+Re-Hooks (Zeit = Voiceover-Start, Stand Render 35,85 s):
+ RH1 4.6 s  "Round two gets personal." (Bildtext ROUND 2 / GETS PERSONAL) + Mikro-Hook 6.1 s "Wait for the number." (gruener Banner), danach erste Aufloesung 7.3 s
+ RH2 11.5 s Musterbruch (Zoom-Punch, Glitch, Whoosh, Bass-Impact, ROUND-2-Slate) + Bruecke "What did you pick? Round two." (Banner WHAT DID YOU PICK IN ROUND ONE?)
+ Mikro-Hook R2 ca. 18.4 s "Would you really?" (Banner), Aufloesung R2 19.5 s
+ RH3 26.0 s "Now pick your side. Comment A or B." (Band + Riser), Pointe 28.5 s, Outro 34.4 s
+ CTA "COMMENT A OR B" gross bei 3.1-4.1 s (1 s)

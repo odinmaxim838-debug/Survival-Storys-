@@ -1,0 +1,13 @@
+node_modules
+*.wav
+*.jpg
+part*.mp4
+final.mp4
+mp3/*_raw.wav
+mp3/*_c.wav
+p?.mp4
+cat.mp4
+out.mp4
+l.txt
+mp3
+r?.log
