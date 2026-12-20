@@ -1,0 +1,19 @@
+Hook variants (rated 1-10), WYR #10 Kurzformat (~36 s, 2 Runden): 30 days total darkness vs total silence / 100 messages read by everyone vs 10 years of photos gone (no better answer)
+1. Thirty days in total darkness, or total silence? - 9
+2. Never see light, or never hear sound? - 7
+3. Pitch black or dead silent, thirty days? - 8
+4. Would you rather lose sight or sound for a month? - 6
+5. 720 hours blind, or 720 hours deaf? - 7 (klingt nach Behinderung, heikel)
+6. A month in the dark, or a month in silence? - 8
+7. Which is worse: dark or silent? - 3 (Urteil, verboten)
+8. Thirty days. No light. Or no sound. - 8
+9. Darkness or silence? Pick one. - 6
+10. Would you survive total silence? - 5
+Chosen: 1 (9) - 8 Woerter, Zahl 30, Gegenspieler Dunkelheit/Stille, A und B ab Sekunde 0 im Bild.
+Numbers: R1 A 30 days x 24 h = 720 hours in total darkness; B 30 days x 24 h = 720 hours of total silence (gleiche Zahl, kein Vergleich). R2 A 100 messages read by everyone you know; B 10 years x 365 = 3,650 days of photos gone. No comparison factors, no verdict.
+Re-Hooks (Zeit = Voiceover-Start, siehe timing.js, Stand Render):
+ RH1 ~4.6 s  "Round two gets personal." (Bildtext ROUND 2 / GETS PERSONAL) + Mikro-Hook "Wait for the number." (gruener Banner), danach erste Aufloesung
+ RH2 ~11.5 s Musterbruch (Zoom-Punch, Glitch, Whoosh, Bass-Impact, ROUND-2-Slate) + Bruecke "What did you pick? Round two." (Banner WHAT DID YOU PICK IN ROUND ONE?)
+ Mikro-Hook R2 "Would you really?" (Banner) vor Aufloesung R2
+ RH3 ~26 s "Now pick your side. Comment A or B." (Band + Riser), danach Pointe, Outro
+ CTA "COMMENT A OR B" gross bei ~3.1-4.1 s (1 s)
