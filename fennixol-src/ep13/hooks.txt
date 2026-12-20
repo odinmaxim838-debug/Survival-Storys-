@@ -1,0 +1,18 @@
+Hook-Varianten (Bewertung 1-10), Folge "Give your crush what you hold" (Crush Lily, Schule-Flur)
+1. In this town, you give your crush whatever you hold. Lily's here. -> 9 (Regel + Konflikt + Crush, 12 Woerter; Schleife: Was haelt er? Fisch im Bild ab Frame 0)
+2. In this town, you hold a fish. Lily is coming. -> 7 (Regel fehlt)
+3. In this town, whatever you hold goes to your crush. I hold a fish. -> 8
+4. Lily's here. And I'm holding a smelly fish. -> 7 (keine Stadtregel)
+5. In this town, hold nothing near your crush. Too late. -> 6
+6. In this town, your hands must give. Lily is right here. -> 6
+7. In this town, you give your crush what you hold. Ten seconds. -> 8
+8. In this town, holding a fish is a crime near Lily. -> 6
+9. In this town, your crush gets whatever you hold. I hold THIS. -> 8
+10. My crush gets whatever I hold. I'm holding a fish. -> 7
+Gewaehlt: Nr. 1 (9). Offene Schleife: Was gibt er Lily? Twist: der "tote" Fisch ist Lilys vermisstes Haustier Bubbles; Lily gibt ihm im Gegenzug ihre Hand. Ende fuehrt zur Hook zurueck (Loop).
+Rehooks (>=8 genutzt):
+- ca. 7.5 s "Lily reaches me in ten seconds" (Countdown startet) -> 8
+- ca. 19 s "Stay with me, it gets worse." + Gary taucht auf (riser, whoosh) -> 9
+- ca. 25 s "Three seconds! ...the Mayor's crown!" -> 8
+- ca. 34 s "Zero. The rule kicks in." (roter Alarm, bass-impact) -> 9
+- ca. 47-49 s "Then Mia gasps. That fish is Bubbles!" (Twist, among-us-sus) -> 10
