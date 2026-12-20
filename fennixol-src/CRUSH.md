@@ -29,3 +29,11 @@ Rehooks = mehrere Mini-Hooks im Video, damit die Aufmerksamkeit nicht abfaellt. 
 - Nach jedem Rehook wird die vorige Frage nicht sofort geloest, sondern eine neue geoeffnet (Open Loop), bis zum Twist.
 - Im .txt der Folge unter "Rehooks:" die Zeitstempel + Text auflisten (Pflicht), und in hooks.txt die Rehooks mit 1-10 bewerten (nur >=8 nutzen).
 ep13 "Give your crush what you hold" (Video 028, Schule-Flur): Regel: du musst deinem Crush geben, was du in der Hand haelst. Hero haelt einen stinkenden Fisch, Lily kommt in 10 s (HUD-Countdown). Tausch mit Mia (Cupcake), Gary frisst den Cupcake, Hero schnappt die Krone des Buergermeisters, Verfolgung, bei 0 s gibt er Lily die Krone. Twist: der Fisch ist Lilys vermisstes Haustier Bubbles (Mia hat ihn); Lily gibt ihm im Gegenzug ihre Hand (Happy End). Neue Props: Fisch, Cupcake, Krone als Item (Items folgen Haenden). Ton: ElevenLabs Adam +2 Halbtoene (71 s), Musik lost-woods-slowed. Build: engine.js+env.js+cast.js+main.js -> film.js (cat).
+
+# LOVESTORY-REGEL (User 2026-12-20, nach Folge 028 "zu schwach", gilt fuer jede neue Folge)
+- Jede Folge ist eine echte LOVESTORY in 60-90 s: Der Hero will Lily wirklich (klares Verlangen), etwas steht zwischen den beiden (Angst, Missverstaendnis, Nebenbuhler, Regel), die Spannung steigt, am Ende gibt es einen emotionalen Moment (suess, peinlich oder bittersuess, nicht nur Gag).
+- Gefuehl vor Slapstick: Gags duerfen die Beziehung nie ersetzen. Keine reine Gegenstands-Kette (Fisch->Cupcake->Krone war zu beliebig).
+- Lily redet selbst (eigene Zeilen/Dialog mit dem Hero, nicht nur Erzaehler) und hat einen eigenen Wunsch/ein eigenes Geheimnis.
+- Der Twist muss sich auf die Beziehung der beiden beziehen (z. B. sie empfindet schon laenger dasselbe, ein Missverstaendnis loest sich, ein Opfer des Heros wird sichtbar), nicht aus dem Nichts kommen (Fisch = Lilys Haustier war beliebig).
+- Stadtregel-Hook bleibt, aber die Regel muss die Gefuehle der beiden erzwingen/offenlegen.
+ep13 (Video 028) gilt als schwach; bleibt online.
