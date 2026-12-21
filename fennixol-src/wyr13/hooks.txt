@@ -1,0 +1,19 @@
+Hook variants (rated 1-10), WYR #11 Kurzformat (~32.5 s, 2 Runden): $50,000 for you vs $500,000 for a stranger's family / 10 min with yourself at 80 vs at 10 (kein objektiv besseres: Werte/Gefuehl)
+1. Fifty thousand for you. Or half a million for a stranger? - 9
+2. Keep fifty thousand, or give half a million away? - 6 (Frame unklar)
+3. Your $50K or a stranger's $500K? - 7
+4. Would you rather be rich, or make someone rich? - 5 (Urteil, keine Zahl)
+5. $50,000 in your pocket. Or $500,000 in theirs. - 8
+6. Would you take 50K over helping a family with 500K? - 4 (wertend)
+7. Half a million for a stranger. Fifty thousand for you. - 8
+8. Be selfish for 50K, or generous for 500K? - 2 (Urteil, verboten)
+9. Who gets the money: you or a stranger? - 6
+10. Fifty grand for you or half a million for them? - 7
+Gewaehlt: 1 (9): erster Satz 4 Woerter, Zahl + Gegenspieler, A und B ab Sekunde 0 im Bild.
+Zahlen (nachgerechnet): R1 A $50,000 (Counter) / B $500,000 (Counter), kein Faktor genannt. R2: 10 min x 60 s = 600 s, beide Seiten 600 s (Alter 80 vs 10).
+Re-Hooks (Zeit = Voiceover-Start, siehe timing.js):
+ RH1 4.94 s  "Round two gets personal." (Bildtext ROUND 2 / GETS PERSONAL) + Mikro-Hook "Wait for the number." (gruener Banner), Aufloesung 1 ab 7.66 s
+ RH2 12.4 s  Musterbruch (Zoom-Punch, Glitch, Whoosh, Bass-Impact, ROUND-2-Slate) + Bruecke "What did you pick? Round two." (Banner WHAT DID YOU PICK IN ROUND ONE?)
+ Mikro-Hook R2 ~18.1 s "What would you say?" (Banner) vor Aufloesung R2 (18.67 s)
+ RH3 23.08 s "Now pick your side. Comment A or B." (Band + Riser), danach Pointe 25.7 s, Outro 31.0 s
+ CTA "COMMENT A OR B" gross bei 3.46-4.5 s (1 s)
