@@ -9,3 +9,9 @@ Erwartet (ohne out/, node_modules, Zwischenframes):
 - assets/song.mp3
 
 Fertige Videos liegen in videos/die-durchsage-teil-1.mp4 und -teil-2.mp4.
+
+## Stand 21.12.2026 (Arbeitsordner gingen verloren)
+Gerettet in src/: world.js (Teil-2-Version mit buildRoof/buildFlat/buildHall/buildApartment), figures.js (2D-Figuren),
+figures3d.js (alte 3D-Figuren, NICHT mehr für Figuren benutzen), film.teil1.js (Film von Teil 1 als Muster). assets/song.mp3 = Lied des Nutzers.
+Engine: animation-studio-Skill neu scaffolden (scripts/new-project.js --format 9:16), dann diese Dateien hineinkopieren.
+Ab jetzt: nach jedem Teil den kompletten Projektordner (ohne out/, node_modules) nach durchsage/t<N>/ committen.
