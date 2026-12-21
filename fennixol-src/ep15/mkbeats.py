@@ -17,6 +17,7 @@ B['flyB']=round(L['f']['start']+3.4,3)
 B['coinTicks']=r([B['flyB']+.45+i*.5 for i in range(int((L['g']['end']+.4-(B['flyB']+.45))/.5))])
 B['dive']=round(L['h']['start']+2.2,3)
 B['gem']=round(L['h']['start']+5.0,3)
+B['rh']=r([L['r%d'%i]['start'] for i in range(7)])
 B['card']=round(end+3.0,3)
 T['beats']=B;T['speech_end']=end
 json.dump(T,open('timing.json','w'))

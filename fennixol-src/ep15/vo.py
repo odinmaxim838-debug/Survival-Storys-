@@ -1,7 +1,7 @@
 import json,numpy as np,soundfile as sf
 W=json.load(open('words.json'))
 # id, gap before (s)
-G=[('hook',.05),('a',1.2),('b',1.0),('c',1.2),('d',1.0),('e',1.4),('f',1.2),('g',1.0),('h',1.2)]
+G=[('hook',.05),('r0',.4),('a',.3),('r1',.45),('b',.25),('r2',.45),('c',.25),('r3',.45),('d',.25),('r4',.4),('e',.2),('r5',.35),('f',.25),('g',.8),('r6',.4),('h',.25)]
 t=0;lines=[];buf=[]
 for i,g in G:
     a,sr=sf.read(f'mp3/{i}.wav');t+=g;d=len(a)/sr

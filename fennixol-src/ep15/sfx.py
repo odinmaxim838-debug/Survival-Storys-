@@ -112,6 +112,9 @@ for i,k in enumerate([h0+1.9,h0+2.6,h0+3.15]):put(k,np.sin(2*np.pi*62*tt(.35))*n
 add(B['dive']-.05,'whoosh-large',.6)
 add(B['gem'],'riser',.55,end=True,tail=2.6)
 add(B['gem'],'bass-impact',1.0);add(B['gem'],'bell-ding',.7);put(B['gem'],shimmer(1,2.2),1.0);add(B['gem'],'camera-flash',.3)
+# ---------- Re-Hooks ----------
+for i,k in enumerate(B['rh']):
+    add(k-.08,'whoosh-swish',.45);add(k,'bass-impact',.5 if i else .7)
 # ---------- Karte ----------
 c0=B['card'];add(c0,'whoosh-swish',.35)
 for dt in [.12,.85,1.8]:add(c0+dt,'pop-1' if dt<1 else 'pop-2',.45)
