@@ -15,16 +15,24 @@ const tools=new Map();
 const equip=(c,sh)=>{c.g.add(sh);sh.visible=false;tools.set(c,sh);return c};
 const kid=(shirt,pants,skin,hair,o={})=>avatar({id:'kid',shirt,pants,skin,hair,...o});
 // reiche Familie (lila/weiss, Diamant-Ausruestung)
-const rd=kid(0x5a2ac0,0x1a1630,0xf0c090,0x17110f,{stripe:0xf2f2f2});const rdHat=topHat();rdHat.position.set(0,.8,-.05);rd.head.add(rdHat);
-const rm=kid(0xf2f2f8,0x5a2ac0,0xffd7ae,0xd8a030,{glasses:true});
-const rk=kid(0x7a35d8,0x1a1630,0xd99a5b,0x4a2a14);
+const kl=(k,shirt,pants,skin,hair,o)=>avatar({id:'kid',look:1,fk:k,shirt,pants,skin,hair,...o});
+const rd=kl('rd',0x241a42,0x1a1630,0xf0c090,0x17110f,{look:'suit',c2:0x2ad0d8,hs:'side',fs:{brow:'#111',bw:13,stache:1,es:.85},acc:['monocle']});const rdHat=topHat();rdHat.position.set(0,.8,-.05);rd.head.add(rdHat);
+const rm=kl('rm',0x7a35d8,0xf2f2f8,0xffd7ae,0xd8a030,{look:'dress',c2:0xf2f2f8,hs:'long',fs:{glasses:1,lash:1,lip:'#d02060',es:.9},acc:['pearls']});
+const rk=kl('rk',0xf2f2f8,0x1a1630,0xd99a5b,0x4a2a14,{look:'jersey',c2:0x5a2ac0,num:'1',hs:'bowl',fs:{es:.8,bw:13,brow:'#4a2a14'}});
 const RICH=[rd,rm,rk];
 // arme Familie (braun/grau, geflickt)
-const pd=kid(0x6a5038,0x3a3028,0xd99a5b,0x2b1d13,{stripe:0x8a7a62});
-const pm=kid(0x8a6a5a,0x4a3a34,0xf0c090,0x5a3418);
-const pe=kid(0x9a8a6a,0x3a3028,0xf0c090,0xd8a030);pe.g.userData.sc=.74;
+const pd=kl('pd',0x9a8a6a,0x3a3028,0xd99a5b,0x2b1d13,{look:'patch',c2:0x6a5a48,hs:'buzz',acc:['beanie'],cc:0x6a5a48,fs:{brow:'#2a1a10',bw:14,stub:1,wrink:1,es:.85}});
+const pm=kl('pm',0x8a6a5a,0x4a3a34,0xf0c090,0x5a3418,{look:'apron',c2:0x6a3a2a,hs:'bun',acc:['bandana'],cc:0xb04a3a,fs:{lash:1,lip:'#a04050',es:1.05,brow:'#3a2010',bw:8}});
+const pe=kl('pe',0x9a8a6a,0x6a5a48,0xf0c090,0xd8a030,{look:'dress',c2:0xb04a3a,hs:'pigs',acc:['flower'],fs:{freck:1,es:1.3,tooth:1,brow:'#a07020',bw:7}});pe.g.userData.sc=.74;
 const POOR=[pd,pm,pe];
-const VIL=[];{seed=31;const hairs=[0x17110f,0x5a3418,0xd8a030,0x2b1d13,0x8a3a1c];for(let i=0;i<6;i++){const l=looks();VIL.push(avatar({id:'kid',shirt:l.shirt,pants:l.pants,skin:l.skin,hair:hairs[i%5]}))}}
+const VIL=[];{const V6=[
+ ['v0',0x17b58a,0x20232e,0x8a5330,0x17110f,{look:'hoodie',c2:0xffffff,hs:'afro',acc:['goggles'],fs:{es:1.2,bw:9}}],
+ ['v1',0xf2f2f2,0x333a55,0xf0c090,0xff2a6a,{look:'vest',c2:0x6b3b2a,hs:'mohawk',fs:{glasses:1,es:.9,bw:12}}],
+ ['v2',0xe84a2a,0x1b4fd0,0xffd7ae,0x8a3a1c,{look:'sweater',c2:0xf0f0f0,hs:'curly',acc:['scarf'],cc:0xffd21c,fs:{anime:1}}],
+ ['v3',0xf0c020,0x2a3a55,0xd99a5b,0xcfcfd8,{look:'overalls',c2:0x2a5ac0,hs:'buzz',acc:['cap','backpack'],cc:0x2a8cf0,fs:{stub:1,wrink:1,bw:14,es:.8,brow:'#8a8a90'}}],
+ ['v4',0xe83b9c,0xf4f4f8,0x8a5330,0x17110f,{look:'dress',c2:0xffffff,hs:'long',acc:['bow'],fs:{lash:1,lip:'#ff5a7a',es:1.1}}],
+ ['v5',0x2a8cf0,0x1a1a22,0xf0c090,0xd8a030,{look:'jersey',c2:0xffd21c,num:'7',hs:'tall',acc:['band'],cc:0xe8461c,fs:{scar:1,tooth:1,bw:12}}]];
+ for(const[k,sh,pa,sk,ha,o]of V6)VIL.push(kl(k,sh,pa,sk,ha,o))}
 const rustSh=shovelP(0x8a4a2a,0x6a4a2a,0x5a3018,0x4a3018);
 equip(max,rustSh);const shovel=rustSh;
 equip(pd,shovelP(0x8a4a2a,0x6a4a2a,0x5a3018,0x4a3018));equip(pm,shovelP(0x7a5a3a,0x6a4a2a,0x5a3018,0x4a3018));equip(pe,shovelP(0x7a5a3a,0x6a4a2a,0x5a3018,0x4a3018));

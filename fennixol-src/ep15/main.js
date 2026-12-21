@@ -53,6 +53,7 @@ const punch=(t,S,amp,dec=9)=>{let k=0;for(const s of S){const u=t-s;if(u>=0&&u<.
 const fl=(i,x,y,z,s,t)=>{const m=flt[i];m.visible=true;m.position.set(x,y,z);m.scale.setScalar(s);m.rotation.set(t*2,t*3,0)};
 let kk=1.3;
 window.renderFrame=function(t){
+ windG.userData.hub.rotation.z=t*.9;balloon.position.set(-62+t*.5,30+Math.sin(t*.6)*1.2,-78);
  const CARD=B.card;
  for(const i of['hud','bub','tg0','tg1','hook','endA','endB','endC','shade'])$(i).style.display='none';lx.clearRect(0,0,1080,1920);flash('#fff',0);tint('#000',0);kk=1.3;
  let shake=0,cp=V(0,6,20),target=V(0,4,0),fov=48,pf=0;
@@ -109,7 +110,7 @@ window.renderFrame=function(t){
   const px=[[-4.6,3],[-1.4,3],[1.8,3],[5,3]];
   const row=[max,pm,pd,pe];
   if(t<tS||t>=tX){px.forEach(([x,z],i)=>{place(row[i],x,z,0,'smile');wave(row[i],i*1.3)})}
-  if(t<tS){const k=seg(t,b0,tS);cp=V(mix(3,.6,k),mix(4.4,4.6,k),mix(17,16,k));target=V(.4,3.0,3);fov=44;kk=1.45;if(t>=b0+.72)tag(0,'MAX\'S FAMILY',V(.4,10.8,3),'#2ad0d8')}
+  if(t<tS){const k=seg(t,b0,tS);cp=V(mix(3,.6,k),mix(4.4,4.6,k),mix(17,16,k));target=V(.4,3.0,3);fov=44;kk=1.45;if(t>=b0+1.9)tag(0,'MAX\'S FAMILY',V(.4,10.8,3),'#2ad0d8');if(t<b0+1.9){const q=seg(t,b0,b0+1.9);cp=V(mix(5,13,q),mix(5.6,4.2,q),mix(13,9,q));target=V(mix(19,27,q),3.2,mix(-5,-10,q));fov=48;kk=1}}
   else if(t<tM){place(max,px[0][0],px[0][1],0,'worry');showTool(max);cp=P0(max,1.2,4.8,7.4);target=P0(max,0,3.8,1.6);fov=36;kk=1;shake=.01}
   else if(t<tX){const who=t<tD?pm:t<tE?pd:t<tX-.7?pe:max;const nm=t<tD?'MOM':t<tE?'DAD':t<tX-.7?'EMMA':'MAX';
    place(who,0,3,0,'smile');wave(who,0);cp=V(0,4.6,12);target=V(0,3.6,3);fov=40;
