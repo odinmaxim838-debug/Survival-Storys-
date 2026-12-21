@@ -1,0 +1,8 @@
+node_modules/
+*.wav
+st*.jpg
+sheet*.jpg
+part*.mp4
+final.mp4
+r1.log
+r2.log
