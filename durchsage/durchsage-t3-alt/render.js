@@ -7,16 +7,20 @@ const draft = args.includes('--draft');
 const stillsArg = args.find(a => a.startsWith('--stills='));
 (async () => {
   fs.mkdirSync('out/frames', { recursive: true });
-  const browser = await chromium.launch();
+  const http = require('http');
+  const mime = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.mp3': 'audio/mpeg' };
+  const srv = http.createServer((q, r) => { const p = path.join(process.cwd(), decodeURIComponent(q.url.split('?')[0])); fs.readFile(p, (e, d) => { if (e) { r.statusCode = 404; r.end(); } else { r.setHeader('Content-Type', mime[path.extname(p)] || 'application/octet-stream'); r.end(d); } }); });
+  await new Promise(r => srv.listen(0, r)); const port = srv.address().port;
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('pageerror', e => console.error('PAGEERR', e.message));
   page.on('console', m => { if (m.type() === 'error') console.error('CONSOLE', m.text()); });
-  await page.goto('file://' + path.resolve('film.html'));
+  await page.goto('http://127.0.0.1:' + port + '/film3d.html'); await page.waitForFunction(() => window.READY, null, { timeout: 60000 });
   await page.evaluate(() => document.fonts.load('40px Anton'));
   const grab = async T => { await page.evaluate(t => window.draw(t), T); return page.evaluate(() => document.getElementById('cv').toDataURL('image/jpeg', 0.93).split(',')[1]); };
   if (stillsArg) {
     for (const s of stillsArg.split('=')[1].split(',')) { const b = await grab(parseFloat(s)); fs.writeFileSync(`out/still_${s}.jpg`, Buffer.from(b, 'base64')); }
-    await browser.close(); return;
+    await browser.close(); srv.close(); return;
   }
   const step = draft ? 3 : 1; const total = Math.round(TL.DUR * TL.FPS);
   const outName = draft ? 'out/draft.mp4' : 'out/silent.mp4';
@@ -25,5 +29,5 @@ const stillsArg = args.find(a => a.startsWith('--stills='));
     const b = await grab(f / TL.FPS); if (!ff.stdin.write(Buffer.from(b, 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
     if (f % 150 === 0) console.log('frame', f, '/', total);
   }
-  ff.stdin.end(); await new Promise(r => ff.on('close', r)); await browser.close(); console.log('fertig', outName);
+  ff.stdin.end(); await new Promise(r => ff.on('close', r)); await browser.close(); srv.close(); console.log('fertig', outName);
 })();
