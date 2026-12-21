@@ -1,0 +1,12 @@
+Hook-Varianten (Score 1-10, nur >=8 genutzt) - ep16 "Hide your crush and it rains"
+1. [9] In this town, hiding your crush makes it rain. She's here.   <- GEWAEHLT
+2. [8] In this town, hide your crush and a storm follows you.
+3. [7] My crush is here and I'm raining indoors.
+4. [8] Hide your crush in this town and the sky notices.
+5. [6] A cloud follows me whenever I hide a secret.
+6. [7] In this town, secrets make clouds. Mine is huge.
+7. [8] She's 10 steps away and my cloud is growing.
+8. [6] In this town, liars get rained on.
+9. [7] I have 60 seconds before this cloud becomes a storm.
+10. [5] Everyone sees my cloud but her.
+Rehooks (>=8): 4.4 "And there's my cloud" [8] | 13 "In sixty seconds a storm" [9] | 22 "It follows me home" [8] | 33 "Gary is not happy" [8] | 42 "Twenty seconds, I slip" [8] | 53 "That's a no. Storm explodes" [9] | 58 "Wind rips her umbrella" [9] | 66 "It started in first grade" [9] | 79 "Why does Mia have a cloud" [9]

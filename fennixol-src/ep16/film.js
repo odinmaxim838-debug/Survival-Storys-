@@ -429,7 +429,7 @@ window.renderFrame=function(t0){
  if(t>=S('c')&&t<S('m')&&t0<BACKCUT){const v=hudVal(t);hud('STORM IN',Math.ceil(v)+'s',v/60,v>20?'#2bff7a':'#ff2a3c')}
  rain(cH,t,rH,rHf);rain(cL,t,rL,0,cL.scale.x<.6?3.2:2);rain(cM,t,rM);
  for(const e of HE){const u=(t-e.t0)/e.dur;if(u<0||u>1)continue;for(let k=0;k<e.n;k++){const m=hearts[e.b+k],ph=hash(k,e.b),uu=cl(u-ph*.35);if(uu<=0)continue;m.visible=true;m.position.set(e.x+(hash(k,7)-.5)*e.spread*2+Math.sin(uu*6+k)*.4,e.y+uu*7+hash(k,3)*2,e.z+(hash(k,5)-.5)*2);const s=(.7+hash(k,9)*.7)*Math.sin(Math.min(1,uu*3)*Math.PI/2)*(1-cl((uu-.75)/.25));m.scale.setScalar(Math.max(.01,s))}}
- {const LS=IDS.map(i=>L[i].start),li=LS.filter(x=>x<=t).length,u=t-LS[Math.max(li-1,0)],k=Math.floor(u/1.2+1e-6)+li*2;
+ {const LS=IDS.map(i=>L[i].start),li=LS.filter(x=>x<=t).length,u=t-LS[Math.max(li-1,0)],k=Math.max(0,Math.floor(u/1.2+1e-6)+li*2);
   const M=[[1,0,0],[.62,0,-.3],[.8,.5,0],[.55,-.45,-.8],[.7,.05,1.1],[.9,-.6,.3]][k%6];
   const d=cp.clone().sub(target);let len=Math.max(d.length()*M[0],13);const ang=Math.atan2(d.x,d.z)+M[1];const hz=Math.hypot(d.x,d.z)||1;const ratio=len/d.length();
   const hd=hz*ratio;cp=V(target.x+Math.sin(ang)*hd,cp.y*Math.max(ratio,.8)+M[2],target.z+Math.cos(ang)*hd);fov=fov*(M[0]<.7?.92:1)}
