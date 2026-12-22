@@ -102,15 +102,28 @@ function lock(head,c,pts,r0=.12,r1=.02,seg=14){const cur=new THREE.CatmullRomCur
  for(let i=0;i<=seg;i++){const t=i/seg,ctr=cur.getPointAt(t),k=1-Math.pow(t,1.25)*(1-r1/r0);for(let j=0;j<=RS_;j++){const idx=i*(RS_+1)+j;pos.setXYZ(idx,ctr.x+(pos.getX(idx)-ctr.x)*k,ctr.y+(pos.getY(idx)-ctr.y)*k,ctr.z+(pos.getZ(idx)-ctr.z)*k)}}
  g.computeVertexNormals();const m=new THREE.Mesh(g,M(c));m.castShadow=true;head.add(m);return m}
 function rbHair(head,c){
- hemi(.78,.58,.76,tn(c,-.04),0,.3,-.04,head);ell(.74,.6,.4,tn(c,-.05),0,.02,-.38,head);
- const L=(pts,dl,r0,r1)=>lock(head,tn(c,dl),pts,r0,r1);
- // Seitenscheitel links (x=-.3): breite Partie nach rechts gestrichen
- for(let i=0;i<8;i++){const t=i/7;L([[-.3+t*.1,.78,-.1],[-.1+t*.55,.9-t*.05,.3],[.2+t*.52,.56-t*.1,.7]],(i%2)*.03-.01,.17,.1)}
- // kleinere Partie links vom Scheitel
- for(let i=0;i<4;i++){const t=i/3;L([[-.32,.76,-.05],[-.5-t*.08,.78,.3],[-.66-t*.04,.5-t*.06,.6]],-.02+(i%2)*.03,.14,.08)}
- // Seiten & Nacken
- for(const sx of[-1,1]){L([[sx*.66,.46,.12],[sx*.76,.22,.1],[sx*.72,-.02,.2]],-.01,.12,.05);L([[sx*.6,.55,-.2],[sx*.78,.3,-.2],[sx*.74,-.05,-.1]],-.02,.12,.05)}
- for(let i=0;i<5;i++){const u=-.45+i*.22;L([[u,.5,-.55],[u*1.1,.1,-.82],[u*.8,-.25,-.62]],-.03,.13,.05)}
+ const NU=200,NV=90,A=.72,B=.79,C=.70,n=2.7,PX=-.30;
+ const sm=(a,b,x)=>{const t=Math.min(Math.max((x-a)/(b-a),0),1);return t*t*(3-2*t)};
+ const lerp=(a,b,t)=>a+(b-a)*t;
+ const surf=(th,ph)=>{const d=[Math.sin(ph)*Math.sin(th),Math.cos(ph),Math.sin(ph)*Math.cos(th)];const k=Math.pow(Math.pow(Math.abs(d[0]),n)+Math.pow(Math.abs(d[1]),n)+Math.pow(Math.abs(d[2]),n),1/n);return[d[0]/k*A,d[1]/k*B,d[2]/k*C]};
+ // Haaransatz (Hoehe y) je nach Blickrichtung
+ const line=th=>{const a=Math.abs(th);const front=th<-.33?lerp(.50,.56,sm(-.33,-.55,th)):lerp(.56,.44,sm(-.33,.75,th));
+  let y=lerp(front,.30,sm(.72,1.05,a));y=lerp(y,-.08,sm(1.12,1.30,a));y=lerp(y,.16,sm(1.42,1.60,a));y=lerp(y,-.34,sm(1.85,2.35,a));return y};
+ const pos=[],col=[],idx=[],base=new THREE.Color(c),hi=new THREE.Color(tn(c,.09)),lo=new THREE.Color(tn(c,-.05));
+ for(let i=0;i<=NU;i++){const th=-Math.PI+i/NU*Math.PI*2;const yl=line(th);let l=0,h=Math.PI;for(let k=0;k<30;k++){const m=(l+h)/2;if(surf(th,m)[1]>yl)l=m;else h=m}
+  for(let j=0;j<=NV;j++){const t=j/NV,p=surf(th,l*t),[x,y,z]=p;
+   let g=[Math.sign(x)*Math.pow(Math.abs(x/A),n-1)/A,Math.sign(y)*Math.pow(Math.abs(y/B),n-1)/B,Math.sign(z)*Math.pow(Math.abs(z/C),n-1)/C];const gl=Math.hypot(...g)||1;g=g.map(v=>v/gl);
+   const top=sm(.28,.66,y),right=sm(PX-.02,PX+.14,x);
+   const quiff=Math.exp(-(((x-.14)/.44)**2)-(((z-.42)/.44)**2))*top*right;
+   const groove=Math.exp(-(((x-PX)/.038)**2))*sm(.45,.62,y)*sm(-.45,-.1,z);
+   const flow=top>.5?(x<PX?Math.sin((z+x*.9)*34):Math.sin((z-x*.75)*30)):Math.sin((y+z*.35)*34);
+   const edge=1-.72*sm(.86,1,t);
+   const T=(.072+.035*top+.17*quiff)*(1-.72*groove)*edge+.008*flow*edge;
+   pos.push(x+g[0]*T,y+g[1]*T+.07*quiff*edge,z+g[2]*T);
+   const cc=base.clone().lerp(flow>0?hi:lo,Math.abs(flow)*.55);if(groove>.35)cc.lerp(lo,groove);col.push(cc.r,cc.g,cc.b)}}
+ for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const a0=i*(NV+1)+j,b0=a0+NV+1;idx.push(a0,a0+1,b0,b0,a0+1,b0+1)}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.setIndex(idx);geo.computeVertexNormals();
+ const mat=M(c).clone();mat.color.set(0xffffff);mat.vertexColors=true;mat.side=THREE.DoubleSide;const m=new THREE.Mesh(geo,mat);m.castShadow=true;head.add(m);
 }
 function ladyHair(head,c){hemi(.8,.58,.78,tn(c,-.03),0,.3,-.04,head);ell(.76,.7,.42,tn(c,-.04),0,0,-.4,head);
  const L=(pts,dl,r0=.13,r1=.02)=>lock(head,tn(c,dl),pts,r0,r1);
