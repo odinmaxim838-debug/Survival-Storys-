@@ -102,7 +102,7 @@ function lock(head,c,pts,r0=.12,r1=.02,seg=14){const cur=new THREE.CatmullRomCur
  for(let i=0;i<=seg;i++){const t=i/seg,ctr=cur.getPointAt(t),k=1-Math.pow(t,1.25)*(1-r1/r0);for(let j=0;j<=RS_;j++){const idx=i*(RS_+1)+j;pos.setXYZ(idx,ctr.x+(pos.getX(idx)-ctr.x)*k,ctr.y+(pos.getY(idx)-ctr.y)*k,ctr.z+(pos.getZ(idx)-ctr.z)*k)}}
  g.computeVertexNormals();const m=new THREE.Mesh(g,M(c));m.castShadow=true;head.add(m);return m}
 function rbHair(head,c){
- const NU=200,NV=90,A=.72,B=.79,C=.70,n=2.7,PX=-.30;
+ const V=globalThis.HV||'A',NU=V=='C'?22:200,NV=V=='C'?7:90,A=.72,B=.79,C=.70,n=2.7,PX=-.30;
  const sm=(a,b,x)=>{const t=Math.min(Math.max((x-a)/(b-a),0),1);return t*t*(3-2*t)};
  const lerp=(a,b,t)=>a+(b-a)*t;
  const surf=(th,ph)=>{const d=[Math.sin(ph)*Math.sin(th),Math.cos(ph),Math.sin(ph)*Math.cos(th)];const k=Math.pow(Math.pow(Math.abs(d[0]),n)+Math.pow(Math.abs(d[1]),n)+Math.pow(Math.abs(d[2]),n),1/n);return[d[0]/k*A,d[1]/k*B,d[2]/k*C]};
@@ -118,12 +118,12 @@ function rbHair(head,c){
    const groove=Math.exp(-(((x-PX)/.038)**2))*sm(.45,.62,y)*sm(-.45,-.1,z);
    const flow=top>.5?(x<PX?Math.sin((z+x*.9)*34):Math.sin((z-x*.75)*30)):Math.sin((y+z*.35)*34);
    const edge=1-.72*sm(.86,1,t);
-   const T=(.072+.035*top+.17*quiff)*(1-.72*groove)*edge+.008*flow*edge;
-   pos.push(x+g[0]*T,y+g[1]*T+.07*quiff*edge,z+g[2]*T);
-   const cc=base.clone().lerp(flow>0?hi:lo,Math.abs(flow)*.55);if(groove>.35)cc.lerp(lo,groove);col.push(cc.r,cc.g,cc.b)}}
+   const q=V=='B'?.05:V=='C'?.2:.11;const T=(.065+.03*top+q*quiff)*(1-.72*groove)*edge;
+   pos.push(x+g[0]*T,y+g[1]*T+(V=='B'?0:.04)*quiff*edge,z+g[2]*T);
+   const cc=base.clone().lerp(hi,.35*top);if(groove>.35)cc.lerp(lo,groove);col.push(cc.r,cc.g,cc.b)}}
  for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const a0=i*(NV+1)+j,b0=a0+NV+1;idx.push(a0,a0+1,b0,b0,a0+1,b0+1)}
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.setIndex(idx);geo.computeVertexNormals();
- const mat=M(c).clone();mat.color.set(0xffffff);mat.vertexColors=true;mat.side=THREE.DoubleSide;const m=new THREE.Mesh(geo,mat);m.castShadow=true;head.add(m);
+ const mat=M(c).clone();mat.color.set(0xffffff);mat.vertexColors=true;mat.side=THREE.DoubleSide;mat.roughness=.95;mat.metalness=0;if(V=='C')mat.flatShading=true;const m=new THREE.Mesh(geo,mat);m.castShadow=true;head.add(m);
 }
 function ladyHair(head,c){hemi(.8,.58,.78,tn(c,-.03),0,.3,-.04,head);ell(.76,.7,.42,tn(c,-.04),0,0,-.4,head);
  const L=(pts,dl,r0=.13,r1=.02)=>lock(head,tn(c,dl),pts,r0,r1);
