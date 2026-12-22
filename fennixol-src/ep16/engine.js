@@ -101,12 +101,17 @@ function superGeo(rx,ry,rz,n){const g=new THREE.SphereGeometry(1,64,40);const p=
 function lock(head,c,pts,r0=.12,r1=.02,seg=14){const cur=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[1],p[2])));const RS_=7;const g=new THREE.TubeGeometry(cur,seg,r0,RS_,false);const pos=g.attributes.position;
  for(let i=0;i<=seg;i++){const t=i/seg,ctr=cur.getPointAt(t),k=1-Math.pow(t,1.25)*(1-r1/r0);for(let j=0;j<=RS_;j++){const idx=i*(RS_+1)+j;pos.setXYZ(idx,ctr.x+(pos.getX(idx)-ctr.x)*k,ctr.y+(pos.getY(idx)-ctr.y)*k,ctr.z+(pos.getZ(idx)-ctr.z)*k)}}
  g.computeVertexNormals();const m=new THREE.Mesh(g,M(c));m.castShadow=true;head.add(m);return m}
-function rbHair(head,c){hemi(.8,.56,.76,tn(c,-.04),0,.3,-.04,head);ell(.74,.62,.4,tn(c,-.05),0,.02,-.38,head);
- const L=(pts,dl,r0=.13,r1=.02)=>lock(head,tn(c,dl),pts,r0,r1);
- for(let i=0;i<9;i++){const u=-.52+i*.13;L([[u*.9,.7,-.05],[u*1.05+.1,.95,.3],[u*1.2+.4,.52-(i%3)*.07,.64]],.02+(i%3)*.025,.15,.02)}
- for(let i=0;i<7;i++){const u=-.5+i*.17;L([[u,.6,-.45],[u+.08,1.0,-.05],[u+.52,.88+(i%2)*.1,.5]],-.01+(i%2)*.04,.16,.03)}
- for(const sx of[-1,1]){L([[sx*.66,.46,.12],[sx*.77,.22,.12],[sx*.7,-.08,.3]],.0,.11,.02);L([[sx*.6,.55,-.2],[sx*.8,.3,-.2],[sx*.74,-.1,-.1]],-.02,.12,.03)}
- for(let i=0;i<5;i++){const u=-.45+i*.22;L([[u,.5,-.55],[u*1.1,.1,-.82],[u*.8,-.3,-.62]],-.03,.13,.03)}}
+function rbHair(head,c){
+ hemi(.78,.58,.76,tn(c,-.04),0,.3,-.04,head);ell(.74,.6,.4,tn(c,-.05),0,.02,-.38,head);
+ const L=(pts,dl,r0,r1)=>lock(head,tn(c,dl),pts,r0,r1);
+ // Seitenscheitel links (x=-.3): breite Partie nach rechts gestrichen
+ for(let i=0;i<8;i++){const t=i/7;L([[-.3+t*.1,.78,-.1],[-.1+t*.55,.9-t*.05,.3],[.2+t*.52,.56-t*.1,.7]],(i%2)*.03-.01,.17,.1)}
+ // kleinere Partie links vom Scheitel
+ for(let i=0;i<4;i++){const t=i/3;L([[-.32,.76,-.05],[-.5-t*.08,.78,.3],[-.66-t*.04,.5-t*.06,.6]],-.02+(i%2)*.03,.14,.08)}
+ // Seiten & Nacken
+ for(const sx of[-1,1]){L([[sx*.66,.46,.12],[sx*.76,.22,.1],[sx*.72,-.02,.2]],-.01,.12,.05);L([[sx*.6,.55,-.2],[sx*.78,.3,-.2],[sx*.74,-.05,-.1]],-.02,.12,.05)}
+ for(let i=0;i<5;i++){const u=-.45+i*.22;L([[u,.5,-.55],[u*1.1,.1,-.82],[u*.8,-.25,-.62]],-.03,.13,.05)}
+}
 function ladyHair(head,c){hemi(.8,.58,.78,tn(c,-.03),0,.3,-.04,head);ell(.76,.7,.42,tn(c,-.04),0,0,-.4,head);
  const L=(pts,dl,r0=.13,r1=.02)=>lock(head,tn(c,dl),pts,r0,r1);
  for(let i=0;i<7;i++){const u=-.55+i*.17,sg=u<.12?-1:1;L([[.12,.78,.1],[u*.8+.08,.88,.4],[u*1.15+sg*.06,.36-(i%2)*.06,.62]],(i%3)*.025,.15,.02)}
