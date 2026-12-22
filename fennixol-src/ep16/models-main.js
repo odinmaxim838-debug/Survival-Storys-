@@ -14,5 +14,8 @@ window.renderFrame=function(mode){setup();const m=Math.floor(mode);
  if(m==3){place(lily,0,0,'smile');for(const c of[hero,mia,mayor]){c.g.visible=false}gary.visible=false;look(V(Hx,5.9,12.5),V(Hx,5.5,4),40)}
  if(m==4){place(lily,0,-.7,'smile');for(const c of[hero,mia,mayor]){c.g.visible=false}gary.visible=false;look(V(Hx-6,6.4,11),V(Hx,5.6,4),40)}
  if(m==5){place(hero,0,3.14,'smile');for(const c of[lily,mia,mayor]){c.g.visible=false}gary.visible=false;look(V(Hx,6,-4.5),V(Hx,5.5,4),40)}
+ if(m==6){place(hero,0,0,'happy');for(const c of[lily,mia,mayor]){c.g.visible=false}gary.visible=false;look(V(Hx,5.9,12.5),V(Hx,5.5,4),40)}
+ if(m==7){place(hero,0,0,'ah');for(const c of[lily,mia,mayor]){c.g.visible=false}gary.visible=false;look(V(Hx,5.9,12.5),V(Hx,5.5,4),40)}
+ if(m==8){place(hero,0,0,'shock');for(const c of[lily,mia,mayor]){c.g.visible=false}gary.visible=false;look(V(Hx,5.9,12.5),V(Hx,5.5,4),40)}
  cam.updateMatrixWorld();const sun=town.userData.sun;sun.target.position.set(cam.position.x,0,4);sun.position.copy(sun.target.position).add(V(40,50,30));composer.render()}
 window.ready=true;
