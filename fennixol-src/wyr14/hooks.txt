@@ -1,0 +1,14 @@
+Hook variants (rated 1-10), WYR #12 ABSURD-Format (~34 s, 2 Runden, Gag-Aufloesung, keine Zahlen-Auswertung):
+Runde 1: ein Pferd-grosse Ente vs 100 entengrosse Pferde / Runde 2: Gummi-Zaehne vs taeglich Pizza-Regen
+1. One giant duck, or a hundred tiny horses? - 9
+2. Giant duck or duck-sized horses? - 7 (Zahl fehlt)
+3. Would you rather have a horse-sized duck? - 4 (nur eine Seite)
+4. Your living room: giant duck or tiny horse army? - 6
+5. A hundred tiny horses in your house? - 5 (kein Gegenspieler)
+6. Ride a duck, or herd a hundred ponies? - 8
+7. Duck the size of a horse, or horses the size of ducks? - 8 (9 Woerter, lustig)
+8. Would you rather quack or neigh? - 3
+9. Horse-sized duck versus hundred duck-sized horses. - 7
+10. Pick your pet: giant duck or tiny horse swarm? - 7
+Gewaehlt: 1 (9): 8 Woerter, A und B ab Sekunde 0 im Bild, Bild ist selbst der Gag.
+Re-Hooks: siehe timing.js, im Bericht.
