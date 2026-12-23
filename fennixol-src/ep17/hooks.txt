@@ -1,0 +1,7 @@
+Hook-Varianten (Score 1-10, nur >=8 genutzt) - ep17 "Ignored crushes fade away" (Idee 1 FADE aus der Hook-Story-Warteschlange)
+1. [9.5] In this town, ignored crushes fade away. I'm already see-through.   <- GEWAEHLT
+2. [8] In this town, ignored crushes fade away. I'm at 70 percent.
+3. [7] My crush ignores me and I'm turning invisible.
+4. [8] Sixty seconds until I disappear. She still hasn't looked.
+5. [6] In this town, nobody sees the ones nobody sees.
+Rehooks (>=8): 4.6 "70 percent left, Lily walks past" [8] | 12 "Sixty seconds, I'm gone for good" [9] | 18.6 "Mia runs straight through me" [8] | 23 "Mayor's hand goes through my face" [8] | 28.4 "Gary charges, 30 percent" [9] | 32.9 "I see the wall through my hands" [9] | 39.4 "I know. I see you." (Twist 1) [10] | 50.4 "She's see-through too" (Twist 2) [10] | 62.8 "Why is Mia see-through now?" [9]
