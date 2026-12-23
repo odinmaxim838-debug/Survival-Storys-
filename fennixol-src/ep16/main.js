@@ -1,6 +1,7 @@
 // ---------- camera & overlays ----------
 const cam=new THREE.PerspectiveCamera(48,1080/1920,.1,900);
-const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1080,1920,{type:THREE.HalfFloatType,samples:4}));composer.setSize(1080,1920);composer.addPass(new RenderPass(town,cam));composer.addPass(new UnrealBloomPass(new THREE.Vector2(1080,1920),.3,.6,.85));composer.addPass(new OutputPass());
+const FXR=makeFX(town,cam,[hero.g,mia.g,mayor.g,lily.g,gary]);
+mirror(130,17,HX,.16,1.5,town,.22); mirror(88,30,HMX,.14,5,town,.14);
 function look(p,t,fov=48){cam.position.copy(p);cam.fov=fov;cam.updateProjectionMatrix();cam.lookAt(t)}
 const $=id=>document.getElementById(id);
 function hud(label,val,frac,col){$('hud').style.display='block';$('hl').textContent=label;$('hv').textContent=val;$('hv').style.color=col;$('fill').style.width=(cl(frac)*100)+'%';$('fill').style.background=col}
@@ -127,6 +128,7 @@ window.renderFrame=function(t0){
  caption(t0>=BACKCUT?-1:t0);
  if(shake){cam.position.x+=Math.sin(t*97)*shake*.55;cam.position.y+=Math.sin(t*83+1)*shake*.55;cam.rotation.z+=Math.sin(t*61)*shake*.025}
  const sun=town.userData.sun;sun.target.position.set(cam.position.x,0,target.z);sun.position.copy(sun.target.position).add(V(40,50,30));
- composer.render()}
+ [cH,cL,cM].forEach((c,i)=>fxWater(town,i,c.position.x,c.visible?Math.min(c.position.z+.3,7):0,c.visible?(1.7+i*.05)*c.scale.x*cl(.35+t*.04,0,1.25):0));
+ FXR.render(t)}
 addHearts(W('o',3),Hx,6,5,16,3,3);addHearts(S('p')+.6,Hx,5,5,22,3.5,3);
 window.dbg=()=>1;window.ready=true;

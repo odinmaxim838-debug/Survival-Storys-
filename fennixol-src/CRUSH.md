@@ -37,3 +37,6 @@ ep13 "Give your crush what you hold" (Video 028, Schule-Flur): Regel: du musst d
 - Der Twist muss sich auf die Beziehung der beiden beziehen (z. B. sie empfindet schon laenger dasselbe, ein Missverstaendnis loest sich, ein Opfer des Heros wird sichtbar), nicht aus dem Nichts kommen (Fisch = Lilys Haustier war beliebig).
 - Stadtregel-Hook bleibt, aber die Regel muss die Gefuehle der beiden erzwingen/offenlegen.
 ep13 (Video 028) gilt als schwach; bleibt online.
+
+## Rendern (Nutzer 23.12.2026)
+IMMER alle 12 Effekte aus fennixol-src/RENDER.md (Modul fx.js) verwenden.
