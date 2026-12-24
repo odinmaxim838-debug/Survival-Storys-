@@ -1,5 +1,5 @@
 # ep17 FADE: nur noch rendern (Stand 24.12.2026)
-Alles andere ist fertig: Stimme (mp3/), timing.js, Tonmischung (mix.m4a, 69,625 s, lost-woods-slowed), Bilder geprueft.
+Alles andere ist fertig: timing.js, komplette Tonmischung mit Stimme (mix.m4a, 69,625 s, lost-woods-slowed), Bilder geprueft.
 Sekunde 14-33 wurde am 24.12. korrigiert (Mia, Buergermeister und Gary waren zu kurz im Bild). film.js NICHT zuruecksetzen.
 1. npm ci
 2. nohup python3 render.py 8111 vid 0 1045 part0.mp4 & nohup python3 render.py 8112 vid 1045 2089 part1.mp4 &  (ca. 35-45 Min., im Vordergrund in Schleifen unter 10 Min. warten)
