@@ -1,0 +1,534 @@
+[
+{
+"id": "e01_00",
+"sp": "rB",
+"text": "Anna? Ich bin es, Ben. Mach auf.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[slow, soft, eerie] Anna? Ich bin es, Ben. Mach auf."
+},
+{
+"id": "e01_01",
+"sp": "B",
+"text": "Das ist meine Stimme. Aber ich stehe hier.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Das ist meine Stimme. Aber ich stehe hier."
+},
+{
+"id": "e01_03",
+"sp": "D",
+"text": "Achtung. Wenn jemand ruft, antworten Sie nicht.",
+"voice_id": "nqO87B8fCWbsLW3EbuFi",
+"prompt": "[calm, cold announcement] Achtung. Wenn jemand ruft, antworten Sie nicht."
+},
+{
+"id": "e01_04",
+"sp": "rA",
+"text": "Ben? Ich habe meinen Schlüssel vergessen. Lass mich rein.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[slow, soft, eerie] Ben? Ich habe meinen Schlüssel vergessen. Lass mich rein."
+},
+{
+"id": "e01_05",
+"sp": "B",
+"text": "Anna wohnt gegenüber. Sie braucht Hilfe.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Anna wohnt gegenüber. Sie braucht Hilfe."
+},
+{
+"id": "e01_07",
+"sp": "B",
+"text": "Da steht ein Mann. Ganz still. Nur sein Mund bewegt sich.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Da steht ein Mann. Ganz still. Nur sein Mund bewegt sich."
+},
+{
+"id": "e01_09",
+"sp": "B",
+"text": "Anna? Bist du das?",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Anna? Bist du das?"
+},
+{
+"id": "e01_10",
+"sp": "rB",
+"text": "Danke, Ben. Jetzt habe ich dich.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[slow, soft, eerie] Danke, Ben. Jetzt habe ich dich."
+},
+{
+"id": "e01_11",
+"sp": "rB",
+"text": "Anna. Ich bin es. Mach auf.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[slow, soft, eerie] Anna. Ich bin es. Mach auf."
+},
+{
+"id": "e02_00",
+"sp": "rB",
+"text": "Anna, mach auf! Der andere bin nicht ich!",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[slow, soft, eerie] Anna, mach auf! Der andere bin nicht ich!"
+},
+{
+"id": "e02_02",
+"sp": "D",
+"text": "Achtung. Die Rufer benutzen Stimmen, die sie gehört haben.",
+"voice_id": "nqO87B8fCWbsLW3EbuFi",
+"prompt": "[calm, cold announcement] Achtung. Die Rufer benutzen Stimmen, die sie gehört haben."
+},
+{
+"id": "e02_04",
+"sp": "rB",
+"text": "Unser Klopfzeichen. Zweimal, Pause, einmal. Weißt du noch?",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[slow, soft, eerie] Unser Klopfzeichen. Zweimal, Pause, einmal. Weißt du noch?"
+},
+{
+"id": "e02_07",
+"sp": "rB",
+"text": "Glaub dem Zettel nicht. Den habe ich geschrieben.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[slow, soft, eerie] Glaub dem Zettel nicht. Den habe ich geschrieben."
+},
+{
+"id": "e02_10",
+"sp": "A",
+"text": "Ben! Du bist es wirklich.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Ben! Du bist es wirklich."
+},
+{
+"id": "e02_11",
+"sp": "rA",
+"text": "Ben. Ich bin es wirklich. Komm näher.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[slow, soft, eerie] Ben. Ich bin es wirklich. Komm näher."
+},
+{
+"id": "e03_00",
+"sp": "A",
+"text": "Ben! Sie bewegen sich! Im Dunkeln bewegen sie sich!",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Ben! Sie bewegen sich! Im Dunkeln bewegen sie sich!"
+},
+{
+"id": "e03_02",
+"sp": "D",
+"text": "Achtung. Zu Ihrer Sicherheit: Schalten Sie alle Lichter aus.",
+"voice_id": "nqO87B8fCWbsLW3EbuFi",
+"prompt": "[calm, cold announcement] Achtung. Zu Ihrer Sicherheit: Schalten Sie alle Lichter aus."
+},
+{
+"id": "e03_03",
+"sp": "A",
+"text": "Du hast es gehört. Mach das Licht aus.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Du hast es gehört. Mach das Licht aus."
+},
+{
+"id": "e03_05",
+"sp": "B",
+"text": "Vorhin standen sie ganz hinten. Jetzt stehen sie hier.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Vorhin standen sie ganz hinten. Jetzt stehen sie hier."
+},
+{
+"id": "e03_07",
+"sp": "B",
+"text": "Im Licht stehen sie still. Die Durchsage lügt.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Im Licht stehen sie still. Die Durchsage lügt."
+},
+{
+"id": "e03_08",
+"sp": "A",
+"text": "Warum will die Durchsage, dass wir im Dunkeln sitzen?",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Warum will die Durchsage, dass wir im Dunkeln sitzen?"
+},
+{
+"id": "e03_10",
+"sp": "rA",
+"text": "Ben, mach das Licht aus. Du tust mir weh.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[slow, soft, eerie] Ben, mach das Licht aus. Du tust mir weh."
+},
+{
+"id": "e04_00",
+"sp": "B",
+"text": "Zwei Annas. Und beide sehen mich an.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Zwei Annas. Und beide sehen mich an."
+},
+{
+"id": "e04_01",
+"sp": "D",
+"text": "Achtung. Trennen Sie sich. Bleiben Sie allein.",
+"voice_id": "nqO87B8fCWbsLW3EbuFi",
+"prompt": "[calm, cold announcement] Achtung. Trennen Sie sich. Bleiben Sie allein."
+},
+{
+"id": "e04_02",
+"sp": "A",
+"text": "Die Durchsage hat schon einmal gelogen. Wir bleiben zusammen.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Die Durchsage hat schon einmal gelogen. Wir bleiben zusammen."
+},
+{
+"id": "e04_03",
+"sp": "B",
+"text": "Dann lass meine Hand nicht los.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Dann lass meine Hand nicht los."
+},
+{
+"id": "e04_06",
+"sp": "rA",
+"text": "Ben, das bin ich! Schau mich an!",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[slow, soft, eerie] Ben, das bin ich! Schau mich an!"
+},
+{
+"id": "e04_07",
+"sp": "A",
+"text": "Nein! Ich bin Anna! Glaub ihr nicht!",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Nein! Ich bin Anna! Glaub ihr nicht!"
+},
+{
+"id": "e04_08",
+"sp": "B",
+"text": "Die Kälte. Nur ein Mensch atmet Wolken.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Die Kälte. Nur ein Mensch atmet Wolken."
+},
+{
+"id": "e04_09",
+"sp": "B",
+"text": "Haltet beide die Luft an. Und dann atmet aus.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Haltet beide die Luft an. Und dann atmet aus."
+},
+{
+"id": "e04_11",
+"sp": "A",
+"text": "Ben? Ich bin hinter dir.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Ben? Ich bin hinter dir."
+},
+{
+"id": "e05_00",
+"sp": "A",
+"text": "Ben, der Aufzug hält nicht an! Er fährt tiefer!",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Ben, der Aufzug hält nicht an! Er fährt tiefer!"
+},
+{
+"id": "e05_01",
+"sp": "D",
+"text": "Achtung. Die Treppen sind gesperrt. Nutzen Sie den Aufzug.",
+"voice_id": "nqO87B8fCWbsLW3EbuFi",
+"prompt": "[calm, cold announcement] Achtung. Die Treppen sind gesperrt. Nutzen Sie den Aufzug."
+},
+{
+"id": "e05_02",
+"sp": "B",
+"text": "Bei Feuer nimmt niemand den Aufzug. Warum jetzt?",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Bei Feuer nimmt niemand den Aufzug. Warum jetzt?"
+},
+{
+"id": "e05_03",
+"sp": "A",
+"text": "Mein Arm blutet. Ich schaffe keine vier Stockwerke.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Mein Arm blutet. Ich schaffe keine vier Stockwerke."
+},
+{
+"id": "e05_06",
+"sp": "rB",
+"text": "Nächster Halt: wir.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[slow, soft, eerie] Nächster Halt: wir."
+},
+{
+"id": "e05_07",
+"sp": "B",
+"text": "Nicht antworten. Hilf mir, die Klappe oben zu öffnen.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Nicht antworten. Hilf mir, die Klappe oben zu öffnen."
+},
+{
+"id": "e05_09",
+"sp": "A",
+"text": "Ben... da unten stehen alle aus dem Haus.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Ben... da unten stehen alle aus dem Haus."
+},
+{
+"id": "e06_00",
+"sp": "B",
+"text": "Anna, runter! Da sitzt niemand drin!",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Anna, runter! Da sitzt niemand drin!"
+},
+{
+"id": "e06_01",
+"sp": "D",
+"text": "Achtung. Rettung auf den Dächern. Rufen Sie laut Ihren Namen.",
+"voice_id": "nqO87B8fCWbsLW3EbuFi",
+"prompt": "[calm, cold announcement] Achtung. Rettung auf den Dächern. Rufen Sie laut Ihren Namen."
+},
+{
+"id": "e06_02",
+"sp": "A",
+"text": "Die Sonne geht auf. Vielleicht ist es vorbei.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Die Sonne geht auf. Vielleicht ist es vorbei."
+},
+{
+"id": "e06_04",
+"sp": "A",
+"text": "Hier! Wir sind hier!",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Hier! Wir sind hier!"
+},
+{
+"id": "e06_05",
+"sp": "B",
+"text": "Hör auf zu rufen! Sie wollen unsere Namen!",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Hör auf zu rufen! Sie wollen unsere Namen!"
+},
+{
+"id": "e06_07",
+"sp": "rA",
+"text": "Hier! Wir sind hier!",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[slow, soft, eerie] Hier! Wir sind hier!"
+},
+{
+"id": "e06_08",
+"sp": "B",
+"text": "Jetzt rufen sie mit deiner Stimme die ganze Stadt.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Jetzt rufen sie mit deiner Stimme die ganze Stadt."
+},
+{
+"id": "e06_09",
+"sp": "A",
+"text": "Dann finden wir den Sender. Und machen ihn aus.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Dann finden wir den Sender. Und machen ihn aus."
+},
+{
+"id": "e07_00",
+"sp": "B",
+"text": "Zeig mir deinen Arm, Anna. Sofort.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Zeig mir deinen Arm, Anna. Sofort."
+},
+{
+"id": "e07_01",
+"sp": "A",
+"text": "Es ist nichts. Nur die Tür vom Aufzug.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Es ist nichts. Nur die Tür vom Aufzug."
+},
+{
+"id": "e07_02",
+"sp": "D",
+"text": "Achtung. Melden Sie jeden Kratzer. Gekratzte werden abgeholt.",
+"voice_id": "nqO87B8fCWbsLW3EbuFi",
+"prompt": "[calm, cold announcement] Achtung. Melden Sie jeden Kratzer. Gekratzte werden abgeholt."
+},
+{
+"id": "e07_04",
+"sp": "B",
+"text": "Wie lange schon?",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Wie lange schon?"
+},
+{
+"id": "e07_05",
+"sp": "A",
+"text": "Seit zwei Stunden. Und ich höre sie jetzt in meinem Kopf.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Seit zwei Stunden. Und ich höre sie jetzt in meinem Kopf."
+},
+{
+"id": "e07_06",
+"sp": "rB",
+"text": "Sag es ihm nicht, Anna. Er wird dich verraten.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[slow, soft, eerie] Sag es ihm nicht, Anna. Er wird dich verraten."
+},
+{
+"id": "e07_07",
+"sp": "A",
+"text": "Ben, wenn ich nicht mehr ich bin, fessel mich.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Ben, wenn ich nicht mehr ich bin, fessel mich."
+},
+{
+"id": "e07_08",
+"sp": "B",
+"text": "Du kommst mit zum Sender. Ich melde niemanden.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Du kommst mit zum Sender. Ich melde niemanden."
+},
+{
+"id": "e08_00",
+"sp": "B",
+"text": "Nicht! Sagen Sie Ihren Namen nicht!",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Nicht! Sagen Sie Ihren Namen nicht!"
+},
+{
+"id": "e08_01",
+"sp": "D",
+"text": "Achtung. Evakuierung in der Tiefgarage. Nennen Sie am Tor laut Ihren Namen.",
+"voice_id": "nqO87B8fCWbsLW3EbuFi",
+"prompt": "[calm, cold announcement] Achtung. Evakuierung in der Tiefgarage. Nennen Sie am Tor laut Ihren Namen."
+},
+{
+"id": "e08_02",
+"sp": "A",
+"text": "Fahr mit, Ben. Mit gefesselten Händen falle ich nur auf.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Fahr mit, Ben. Mit gefesselten Händen falle ich nur auf."
+},
+{
+"id": "e08_03",
+"sp": "B",
+"text": "Ich fahre nicht ohne dich.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Ich fahre nicht ohne dich."
+},
+{
+"id": "e08_05",
+"sp": "B",
+"text": "Er fragt nach Namen. Aber er atmet nicht.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Er fragt nach Namen. Aber er atmet nicht."
+},
+{
+"id": "e08_06",
+"sp": "rA",
+"text": "Name, bitte. Nur dein Name.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[slow, soft, eerie] Name, bitte. Nur dein Name."
+},
+{
+"id": "e08_08",
+"sp": "A",
+"text": "Gib mir den Zettel. Wir schreiben: Antwortet nicht.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Gib mir den Zettel. Wir schreiben: Antwortet nicht."
+},
+{
+"id": "e08_09",
+"sp": "B",
+"text": "Ein Zettel reicht nicht. Die Stadt muss es hören.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Ein Zettel reicht nicht. Die Stadt muss es hören."
+},
+{
+"id": "e09_00",
+"sp": "B",
+"text": "Anna, deine Augen. Bist du noch da?",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Anna, deine Augen. Bist du noch da?"
+},
+{
+"id": "e09_01",
+"sp": "D",
+"text": "Achtung, Ben. Die Frau neben dir ist nicht mehr Anna.",
+"voice_id": "nqO87B8fCWbsLW3EbuFi",
+"prompt": "[calm, cold announcement] Achtung, Ben. Die Frau neben dir ist nicht mehr Anna."
+},
+{
+"id": "e09_02",
+"sp": "rA",
+"text": "Ben, ich bin es. Ich liebe dich. Bind mich los.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[slow, soft, eerie] Ben, ich bin es. Ich liebe dich. Bind mich los."
+},
+{
+"id": "e09_03",
+"sp": "B",
+"text": "Sie hat das noch nie gesagt.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Sie hat das noch nie gesagt."
+},
+{
+"id": "e09_05",
+"sp": "B",
+"text": "Unser Klopfzeichen. Ohne ein Wort. Du bist noch da.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Unser Klopfzeichen. Ohne ein Wort. Du bist noch da."
+},
+{
+"id": "e09_07",
+"sp": "B",
+"text": "Und was passiert mit dir?",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Und was passiert mit dir?"
+},
+{
+"id": "e10_00",
+"sp": "D",
+"text": "Ben. Leg das Mikrofon weg.",
+"voice_id": "nqO87B8fCWbsLW3EbuFi",
+"prompt": "[calm, cold announcement] Ben. Leg das Mikrofon weg."
+},
+{
+"id": "e10_01",
+"sp": "B",
+"text": "Hier ist niemand. Nur ein Tonband und tausend Stimmen.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Hier ist niemand. Nur ein Tonband und tausend Stimmen."
+},
+{
+"id": "e10_02",
+"sp": "D",
+"text": "Wenn du sprichst, gehört deine Stimme mir. Für immer.",
+"voice_id": "nqO87B8fCWbsLW3EbuFi",
+"prompt": "[calm, cold announcement] Wenn du sprichst, gehört deine Stimme mir. Für immer."
+},
+{
+"id": "e10_03",
+"sp": "B",
+"text": "Du hast sie längst. Seit dem ersten Anruf.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Du hast sie längst. Seit dem ersten Anruf."
+},
+{
+"id": "e10_05",
+"sp": "B",
+"text": "Achtung. Hier spricht ein Mensch. Antwortet niemandem.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Achtung. Hier spricht ein Mensch. Antwortet niemandem."
+},
+{
+"id": "e10_06",
+"sp": "B",
+"text": "Macht Licht an. Und wenn ihr jemanden liebt, klopft.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[tense] Macht Licht an. Und wenn ihr jemanden liebt, klopft."
+},
+{
+"id": "e10_08",
+"sp": "A",
+"text": "Ben... ich höre sie nicht mehr.",
+"voice_id": "eJIdIGpgJC6TJQ0vRgMk",
+"prompt": "[scared] Ben... ich höre sie nicht mehr."
+},
+{
+"id": "e10_10",
+"sp": "rB",
+"text": "Ben? Ich bin es. Antworte mir.",
+"voice_id": "lnseCGUzFJXJGyvJ0gwP",
+"prompt": "[slow, soft, eerie] Ben? Ich bin es. Antworte mir."
+}
+]
