@@ -4,4 +4,4 @@ Description: In this town, every word costs one dollar. A man talks on the phone
 Musik: lost-woods-slowed.mp3
 Stimme: ElevenLabs Adam (eleven_v4), +2 Halbtoene, 57 s; Render 3D mit allen 12 Effekten (fx.js). Testfolge T1 WORDS nach Bauplan NO is banned.
 Rehooks: 0.1 s "Every word costs one dollar" | 5.6 s "Zero dollars, police grab him" | 7.7 s "Whole town goes silent (plaza)" | 12.2 s "School is charades" | 16.3 s "Lunch is pointing" | 20.8 s "Mayor yells, counter never drops" | 26.4 s "Follow the pipe" | 30.3 s "The vault, proof" | 34.9 s "Speech in the square, $40" | 39.7 s "Mayor runs" | 43.2 s "Money flies back" | 46.8 s "Mia catches a million" | 51.2 s "Words free, silence costs double"
-Status: in der Queue, wird 2026-12-24 gepostet.
+Status: gepostet 2026-12-24. Instagram Media 17919894384488910, TikTok Buffer post 6b2d5b14a23807c3570a42e3. YouTube OFFEN (Zapier gedrosselt, Windsor-Tageslimit durch FADE verbraucht): nachholen per Zapier youtube_upload_video mit URL ./videos/posted/ (raw GitHub), Titel siehe oben.
