@@ -28,8 +28,8 @@ for tm,n in [(W('a',6),'pop-1'),(W('b',2),'pop-2'),(W('c',6),'pop-1'),(W('d',0)+
 add(W('o',10),'bell-ding',.6)
 add(T['total']-.8,'whoosh-swish',.3)
 # Musik
-trk='../assets/music/dust-collector-slowed.mp3'
-subprocess.run(['python3','../assets/music/bed.py',trk,str(T['total']),'bed.wav','40','-34'],check=True)
+trk='../assets/music/lost-woods-slowed.mp3'
+subprocess.run(['python3','../assets/music/bed.py',trk,str(T['total']),'bed.wav','3','-34'],check=True)
 mu,msr=sf.read('bed.wav');mu=mu.mean(1) if mu.ndim>1 else mu;mu=np.pad(mu,(0,max(0,N-len(mu))))[:N]
 k=int(.06*SR);ve=np.clip(np.convolve(np.abs(voN),np.ones(k)/k,'same')/.05,0,1)
 duck=1-.45*np.convolve(ve,np.ones(int(.2*SR))/(.2*SR),'same')

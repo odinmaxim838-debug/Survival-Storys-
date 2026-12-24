@@ -558,23 +558,23 @@ window.renderFrame=function(t0){
  else if(t<S('d')){const w=W('c',2),j=W('c',4),sc=W('c',6),no=W('c',7);
   sh(hero,hx0,4,.9,t<sc?'smile':(t<no?'yell':'worry'));
   if(t<j){hero.pose(0,-2.7+Math.sin(t*16)*.45,0,0,.2)}else if(t<sc){hero.pose(-2.6,-2.6,0,0,.3);hero.body.position.y=Math.abs(Math.sin((t-j)*7))*1.8}else if(t<no){hero.pose(-2.6,-2.6,0,0,.3);hero.head.rotation.x=-.3;shake=.12}else{hero.pose(0,0,0,0,.1);hero.head.rotation.x=.45}
-  sh(lily,Hx+9,3.4,1.25,'smile');lily.pose(0,-.4,0,0,.1);
-  cam_(Hx+2.4,6.8,mix(22,19,seg(S('c'),S('d'))),Hx+2.4,5.8,48);
+  sh(lily,Hx+4.6,3.4,1.25,'smile');lily.pose(0,-.4,0,0,.1);
+  cam_(Hx+1,6.8,mix(26,24,seg(S('c'),S('d'))),Hx+1,5.8,48);
   if(t>=sc&&t<no)bubble('HEEEEY!!',P0(hero,0,10,1),t-sc,-5,0);if(t>=no){bubble('...',P0(hero,1.2,8,1),t-no,3,0)}}
  else if(t<S('e')){const c1=W('d',4),k=sm(seg(S('d'),c1+.9));
   sh(hero,hx0,4,.4,t<c1?'worry':'shock');
-  sh(mia,Hx+mix(16,-14,k),4,-1.4,'yell');step(mia,t*13,.8);
-  cam_(Hx+mix(3,-3,k),6.6,24,Hx+mix(3,-3,k),5.6);if(t>=W('d',0)){bubble('SHOES SHOES SHOES!',P0(mia,0,8.4,0),t-W('d',0),-4,-10)}tag(0,'MIA',P0(mia,0,7.6,0),'#ff7ac8');if(t>=c1-.3&&t<c1+.5)shake=.1}
+  const mE=W('d',5)+.35;sh(mia,Hx+itp([[S('d'),4.2],[W('d',3),1.6],[W('d',4)+.2,-2],[mE,-5.4]],t),4.1,t<mE?-1.4:.45,'yell');if(t<mE)step(mia,t*13,.8);else mia.pose(-.9+Math.sin(t*11)*.5,-.9-Math.sin(t*11)*.5,0,0,.2);
+  cam_(Hx-1.6,6.6,27,Hx-1.6,5.6);if(t>=W('d',0)){bubble('SHOES! SHOES!',P0(mia,0,8.4,0),t-W('d',0),-4,-10)}tag(0,'MIA',P0(mia,0,7.6,0),'#ff7ac8');if(t>=c1-.3&&t<c1+.5)shake=.1}
  else if(t<S('f')){const g=W('e',10),k=sm(seg(S('e'),g)),k2=sm(seg(g,S('f')));
   sh(hero,hx0,4,.5,t<g?'worry':'shock');
-  sh(mayor,t<g?Hx+mix(13,hx0+2.2,k):Hx+mix(hx0+2.2-Hx,-9,k2),4,t<g?-1.4:-1.6,t<g?'smile':'worry');if(t<g)step(mayor,t*10,.6);else mayor.pose(-1.5,-1.5,0,0,.05);
+  sh(mayor,Hx+itp([[S('e'),4.4],[W('e',6),1.6],[g,1.1],[W('e',12)+.1,-.5],[S('f'),-.8]],t),4.1,-1.4,t<g?'smile':'worry');if(t<g)step(mayor,t*10,.6);else mayor.pose(-1.5,-1.5,0,0,.05);
   if(t<g)mayor.pose(-1.5,-1.5,-.4*Math.sin(t*10),.4*Math.sin(t*10),.05);
-  cam_(Hx-1,6.8,mix(24,17,k),Hx-1,6,48);tag(0,'MAYOR',P0(mayor,0,8.2,0),'#ffd21c');if(t>=g)bubble('HUH?!',P0(mayor,0,10.4,1),t-g,5,0);if(t>=W('e',0)&&t<W('e',1)+.5)flash('#ff2a3c',.25)}
+  cam_(Hx-.2,6.8,mix(26,22,k),Hx-.2,6,48);tag(0,'MAYOR',P0(mayor,0,8.2,0),'#ffd21c');if(t>=g)bubble('HUH?!',P0(mayor,0,10.4,1),t-g,5,0);if(t>=W('e',0)&&t<W('e',1)+.5)flash('#ff2a3c',.25)}
  else if(t<S('g')){const th=W('f',6),k=sm(seg(S('f'),W('f',5)+.7));
   sh(hero,hx0,4,.5,'shock');hero.pose(-.4,-.4,0,0,.9);
-  gary.visible=true;gary.position.set(Hx+mix(-26,24,k),0,4.4);gary.rotation.y=Math.PI/2;gary.userData.legs.forEach((l,j)=>l.rotation.x=Math.sin(t*14+j*Math.PI)*.55);gary.userData.trunk.rotation.x=-.5;
+  gary.visible=true;gary.position.set(Hx+itp([[S('f'),-10.5],[W('f',2),-8],[W('f',4),-2.5],[W('f',5)+.4,5],[W('f',6)+.3,14]],t),0,3.9);gary.rotation.y=Math.PI/2;gary.userData.legs.forEach((l,j)=>l.rotation.x=Math.sin(t*14+j*Math.PI)*.55);gary.userData.trunk.rotation.x=-.5;
   shake=.2*(1-Math.abs(k-.5)*2>0?1:0)*(k>.4&&k<.6?1:.3);speedLines(.45,t);
-  cam_(Hx-1,7.4,mix(30,24,k),Hx,6);tag(0,'GARY',gary.position.clone().add(V(0,9.2,0)),'#ffffff');if(t>=th)bubble('30%',P0(hero,1,9.2,1),t-th,-5,-10)}
+  cam_(Hx-1.5,7.4,31,Hx-1.5,6);tag(0,'GARY',gary.position.clone().add(V(0,9.2,0)),'#ffffff');if(t>=th)bubble('30%',P0(hero,1,9.2,1),t-th,-5,-10)}
  else if(t<S('h')){const k=sm(seg(S('g'),S('h')));
   sh(hero,hx0,4,.15,'worry');hero.pose(-1.5,-1.5,0,0,.1);hero.head.rotation.x=.2;
   cam_(hx0,mix(5.8,6.2,k),mix(17,11.5,k),hx0,6.4,46);if(t>=W('g',4)){tag(0,'THE WALL',V(hx0+2.2,7.6,-6),'#ffffff')}}
