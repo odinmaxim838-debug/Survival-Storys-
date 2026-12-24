@@ -40,3 +40,7 @@ ep13 (Video 028) gilt als schwach; bleibt online.
 
 ## Rendern (Nutzer 23.12.2026)
 IMMER alle 12 Effekte aus fennixol-src/RENDER.md (Modul fx.js) verwenden.
+
+## Feste Regel (Maxim, 24.12.2026, hoechster Vorrang fuer Crush-Folgen inkl. Dig-a-Museum-Story)
+- Kein Timer/Countdown als Standard.
+- Jede Folge: (1) Rehooks als offene Fragen, eine nach der anderen; (2) eine Verschwoerung, die Stueck fuer Stueck aufgedeckt wird; (3) etwas absurd Lustiges.
