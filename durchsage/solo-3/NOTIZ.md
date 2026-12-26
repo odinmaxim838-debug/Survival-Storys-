@@ -1,0 +1,1 @@
+Einzelfolge aus Teil 3 (eigenstaendig, 55,3 s). Stimmen: 13 Zeilen aus dem Ton von referenz/stil-vorbild-teil-3.mp4 geschnitten (assets/vo/v01,v03-v14), 2 neu mit ElevenLabs (v02, v15, Ben, je 1 Take). Rendern: node render.js --out=out/silent.mp4 ; python3 audio.py ; mux mit loudnorm -16 LUFS.
