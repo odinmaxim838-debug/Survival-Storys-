@@ -1,0 +1,8 @@
+node_modules/
+day/
+night/
+seg/
+*.wav
+*.mp4
+run.log
+l.txt
