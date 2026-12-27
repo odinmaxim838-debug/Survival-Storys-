@@ -16,3 +16,6 @@ Maxims bestätigter Look: Tag am Anfang, Neon-Abend ab der Schuldfrage. Figuren 
 6. run.py: E = erster Neon-Frame, N = Gesamtframes (total*30). Startet 2 Prozesse, setzt nach Abbruch fort (seg/). Mit nohup starten, im Vordergrund warten.
 7. `python3 sfx.py` (Zeitpunkte über W('satz',wort)); Musik-Datei in sfx.py nach MUSIC.md wechseln. Ziel -13 bis -14 LUFS.
 8. seg/*.mp4 per concat zusammensetzen, mix.wav dazu, crf 20, maxrate 9M (Datei unter ca. 50 MB).
+
+## SORRY fertigstellen (alles da, nur noch rendern)
+`npm ci && python3 stimmen.py && python3 vo.py && python3 sfx.py && python3 build.py`, dann `mkdir -p seg; nohup python3 run.py > run.log 2>&1 &` (1.509 Bilder, ca. 65 Min.), danach Schritt 8. timing.json muss total 50.303 zeigen. Keine neue Stimme erzeugen.
