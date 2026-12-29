@@ -19,3 +19,10 @@ Maxims bestätigter Look: Tag am Anfang, Neon-Abend ab der Schuldfrage. Figuren 
 
 ## SORRY fertigstellen (alles da, nur noch rendern)
 `npm ci && python3 stimmen.py && python3 vo.py && python3 sfx.py && python3 build.py`, dann `mkdir -p seg; nohup python3 run.py > run.log 2>&1 &` (1.509 Bilder, ca. 65 Min.), danach Schritt 8. timing.json muss total 50.303 zeigen. Keine neue Stimme erzeugen.
+
+## Licht und Linien (29.12.2026, gemessen und getestet)
+- Tag-Straße ist jetzt heller (0x7c7f90) und spiegelt weniger: Schatten sichtbar, dunkle Hosen heben sich ab. Nicht zurück auf fast schwarzen Asphalt.
+- Sonne im Tag-Look bei (+24, 46, +42) lassen. Getestet: Seitenlicht legt den Schatten der Häuser auf die Gesichter, sieht billig aus.
+- Jede neue Kulisse: Boden mittelhell, Figur wirft sichtbaren Schatten, Gesicht im Licht.
+- Neon-Teil: farbige Lichter nicht auf Gesichter knallen (rote Flecken bei den Polizisten in SORRY, Sek. 43): dort Intensität senken.
+- Vor dem Rendern messen: `python3 ../licht.py video.mp4 [start ende]`. SORRY Tag: Sättigung 53, Kontrast 0,24, ausgebrannt 1,3 %. Ziel: Sättigung ab 50, Kontrast ab 0,23, ausgebrannt unter 1,5 %.

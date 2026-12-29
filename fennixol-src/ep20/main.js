@@ -50,7 +50,7 @@ const conf=Array.from({length:110},(_,i)=>{const m=new THREE.Mesh(new THREE.Plan
 const pl=[0,1,2].map(()=>new THREE.PointLight(0xffffff,0,40,1.4));pl.forEach(l=>town.add(l));
 const cam=new THREE.PerspectiveCamera(48,1080/1920,.1,900);
 const FXR=makeFX(town,cam,ALL.map(c=>c.g));
-mirror(22,190,0,.06,-20,town,.1);mirror(110,60,CX,.1,8,town,.14);mirror(120,60,HLX,.06,14,town,.1);mirror(80,56,DNX,.08,8,town,.16);mirror(110,60,SX,.06,14,town,.1);
+mirror(22,190,0,.06,-20,town,NIGHT?.1:.04);mirror(110,60,CX,.1,8,town,.14);mirror(120,60,HLX,.06,14,town,.1);mirror(80,56,DNX,.08,8,town,.16);mirror(110,60,SX,.06,14,town,.1);
 // ---------- Overlay
 const $=id=>document.getElementById(id);
 const back=k=>{k=cl(k);const c=1.9;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
