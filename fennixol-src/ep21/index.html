@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:LG;src:url(node_modules/@fontsource/luckiest-guy/files/luckiest-guy-latin-400-normal.woff2)}
+body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:LG;background:#000}
+#gl{position:absolute;left:0;top:0;filter:saturate(1.22) contrast(1.06)}
+.a{position:absolute;text-align:center;white-space:nowrap}
+#lines,#flash{left:0;top:0;width:1080px;height:1920px}
+#cap{left:0;width:1080px;top:1390px;font-size:150px;-webkit-text-stroke:26px #111;paint-order:stroke fill;text-shadow:0 12px 0 rgba(0,0,0,.35)}
+#bub{padding:34px 54px 18px;font-size:120px;line-height:1;background:#fff;color:#111;border:12px solid #111;border-radius:80px;box-shadow:0 14px 0 rgba(0,0,0,.25)}
+</style><canvas id="gl" width="1080" height="1920"></canvas><canvas id="lines" class="a" width="1080" height="1920"></canvas><div id="flash" class="a" style="opacity:0"></div><div id="bub" class="a"></div><div id="cap" class="a"></div>
+<script src="timing.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="film.js"></script>
