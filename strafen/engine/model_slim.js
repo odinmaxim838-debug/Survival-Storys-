@@ -124,4 +124,4 @@ function dog(){const g=new THREE.Group();const W=[.985,.945,.875],B=[.70,.37,.17
  const br=[];const brm=mat('#17110f');for(const q of[-1,1]){const b=M(new THREE.CapsuleGeometry(.0065,.05,4,8),brm);b.position.set(q*.075,.115,.14);hd.add(b);br.push(b)}
  const co=M(new THREE.TorusGeometry(.112,.021,12,36),mat('#d02338',{keep:1}));co.position.set(0,.6,.05);co.rotation.x=1.45;g.add(co);const tag=M(cyl(.032,.032,.012),mat('#f0b92e',{keep:1}));tag.position.set(0,.545,.175);tag.rotation.x=1.45;g.add(tag);const CT=[co,tag];
  const tail=new THREE.Group();tail.position.set(.1,.12,-.24);const tm=M(mesh(p=>S.cap(p,[0,0,0],[.2,.17,-.02],.034,.02),[-.05,-.05,-.08],[.26,.24,.06],.009),mat('#fbf1df'));tail.add(tm);g.add(tail);g.u={hd,ears,tn,br,tail,CT};return g}
-module.exports={setC,THREE,mat,M,at,rb,cyl,sph,canvas,mesh,S,seated,standing,chair,dog,dropG,face,mergeGeometries};
+module.exports={suitTex,torsoF,fist,foot,makeHead,dv,setC,THREE,mat,M,at,rb,cyl,sph,canvas,mesh,S,seated,standing,chair,dog,dropG,face,mergeGeometries};
