@@ -1,0 +1,12 @@
+Status: wartet auf Freigabe
+Caption: In this town, not dancing is illegal. Then we caught the mayor. #inthistown #funny #roblox #shorts #fyp
+Title (YouTube): In this town, not dancing is illegal. 💃🕺
+Description: In this town, not dancing is illegal. One guy stands still for one second and gets arrested, math class is a disco, lunch is eaten while grooving, the waiting line is a conga, and the mayor is secretly learning to dance on a dance mat. He has two left feet. #shorts
+Musik: dust-collector-slowed (sehr leise, Rotation N=39)
+Stimme: ElevenLabs pNInz6obpgDQGcFmaJgB eleven_v4 (Held +2, Bürgermeister -3), 14 Sätze je 1 Generierung
+Dauer: 44.7 s, -13.7 LUFS, 1080x1920, ca. 41 MB. Whisper-Check ok.
+Idee in einem Satz: Tanzen ist Pflicht, und der Bürgermeister kann selbst nicht tanzen.
+Handwerk (regel-video-handwerk): (1) ein Satz, ja; (2) Requisiten aus dem Thema (Disco-Ball, Tanzmatte, Tanzkurs-TV); (4) kein Durchflug; (5) Stille vor Enthüllung 1,3 s Pause; (6) kurze Sätze wechseln mit langen; (8) Schluss: Regel kommt umgedreht (Klatschen verboten) zurück.
+Ereignisse: 0.0 Regel, großes DANCE-Schild, Held tanzt | 3.3 Mann bleibt 1 s stehen, Polizei verhaftet und trägt ihn weg | 6.4 Matheklasse tanzt unter Disco-Ball, "5-6-7-8!" | 9.0 Mittagessen mit Burger im Tanzen | 12.4 Warteschlange als Conga | 14.9 Held bleibt stehen, Polizei jagt ihn | 18.2 "Wer macht die Regel?" Neon-Nacht | 20.6 Held folgt den Kabeln zum Rathaus | 24.8 Bürgermeister übt auf Tanzmatte vor Tanzkurs-TV | 27.9 Er fällt hin, "OOF!" | 30.6 Menge kommt, Bürgermeister erstarrt | 34.5 "Er tanzt nicht!" Polizei greift zu | 37.3 BUSTED, Konfetti | 39.4 Bürgermeister: "Fine. Stand still all you want. But now CLAPPING is banned."
+Schwach: Bürgermeister bei der Verhaftung (Sek. 34 bis 37) klein im Bild; Held in der Kabelszene (Sek. 21 bis 24) bleibt lange in der Bildecke; Neon-Hall insgesamt blass/rosa.
+Ton gemessen, nicht gehört.
