@@ -1,0 +1,12 @@
+Status: wartet auf Freigabe
+Caption: In this town, being late is illegal. Then we caught the mayor. #inthistown #funny #roblox #shorts #fyp
+Title (YouTube): In this town, being late is illegal. ⏰
+Description: In this town, being late is illegal. One guy misses the bus by a second and gets arrested, school starts at eight so everyone shows up at five, lunch is at noon so he sits down at nine, and the whole town sleeps in the road to be on time. Then we follow the ticking to the mayor: asleep in bed between twelve alarm clocks. He oversleeps every day, so he banned being late. #shorts
+Musik: lost-woods-slowed (sehr leise, Rotation N=40)
+Stimme: ElevenLabs pNInz6obpgDQGcFmaJgB eleven_v4 (Held +2, Bürgermeister -3), 12 Sätze je 1 Generierung
+Dauer: 47.7 s, -13.7 LUFS, Peak -3.8 dBFS, 1080x1920, 40 MB. Whisper-Check ok (Wortlaut stimmt).
+Idee in einem Satz: Zu spät kommen ist verboten, und der Bürgermeister verschläft selbst jeden Tag.
+Handwerk: Leitobjekt Wecker in jeder Szene; kein Durchflug; 1,0 s Pause vor dem Schluss; kurze und lange Sätze im Wechsel; Schluss dreht die Regel um (EARLY verboten).
+Ereignisse: 0.0 Regel, LATE-Schild, Held rennt mit Wecker | 2.6 Mann verpasst Bus, Polizei verhaftet ab ca. 3.7 | 5.2 Schule, alle um 5 Uhr da | 9.0 Diner, Bart wächst bis 9 Uhr | 13.5 Straße, alle schlafen, Wecker weckt 8:00 | 17.7 Neon-Nacht, "Wer machte die Regel?", Rathaus | 21.8 Bürgermeister schläft, 12 Wecker klingeln | 27.1 "Er verschläft täglich", LATE-Schild | 33.1 Held geht live | 36.5 Menge ruft "You're late!" | 39.2 BUSTED, Polizei trägt ihn weg | 42.8 Bürgermeister: "Fine. You can be late. But EARLY is illegal."
+Schwach: Neon-Halle/Rathaus blass lila-rosa; Schuhe des Bürgermeisters als zwei dunkle Striche auf der Decke; Menge in Sek. 36 am Rand angeschnitten.
+Ton gemessen, nicht gehört.
